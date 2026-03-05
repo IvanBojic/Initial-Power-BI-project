@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Entext - Finansije"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "98b0e853-7e8e-461b-81be-8ac8c867155b"
+  }
+}

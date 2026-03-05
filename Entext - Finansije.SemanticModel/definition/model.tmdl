@@ -1,0 +1,67 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["a_Glavna_knjiga","b_Selection_type","b_Nacin_posmatranja_izveštaja","b_Aged_Debtor_Groups","a_Dobavljaci","b_Last_Refreshed","a_Potrazivanja","b_NPL_lines","Unite Choice","b_vwPowerBIKurs","b_Selected_currency","b_Linije_bilansa_stanja","b_Cash_flow","b_Ratio","b_Kontni okvir","b_DU_PONT","TextToDate","b_BU MS","Sifarnik_kupci","vwPowerBIKurs","Dodatna_valuta","Query1"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DateTableTemplate_dc00fd5f-60be-47c0-bb41-b2de9b46a45a
+ref table b_Calendar
+ref table a_Glavna_knjiga
+ref table b_Selection_type
+ref table b_Nacin_posmatranja_izveštaja
+ref table b_Aged_Debtor_Groups
+ref table a_Dobavljaci
+ref table b_Last_Refreshed
+ref table LocalDateTable_d0d7ee61-c51e-4812-a40a-46d09b733390
+ref table a_Potrazivanja
+ref table b_NPL_lines
+ref table 'Unite Choice'
+ref table b_vwPowerBIKurs
+ref table LocalDateTable_8d5150d1-b47a-4c97-95d4-740df1adb72b
+ref table 'Bilans_uspeha_parametar_kumulativ DT'
+ref table b_Selected_currency
+ref table Bilans_uspeha_parametar_kumulativ
+ref table b_Linije_bilansa_stanja
+ref table 'Bilans stanja parametar dt'
+ref table 'Bilans stanja parametar ds'
+ref table 'Slice by rows GK'
+ref table b_Cash_flow
+ref table b_Ratio
+ref table c_Racio_brojevi_parametar
+ref table 'b_Kontni okvir'
+ref table b_DU_PONT
+ref table LocalDateTable_863632e2-ba7f-4cc5-ba9f-be9e3cbf032d
+ref table 'b_BU MS'
+ref table Sifarnik_kupci
+ref table vwPowerBIKurs
+ref table LocalDateTable_6f3909d7-589d-41cb-8e3c-54f508197e44
+ref table LocalDateTable_9147b3f9-b404-4592-b6d7-fcc03e065efd
+ref table LocalDateTable_94513a6c-1c8b-40ec-8c2f-8958da429c9c
+ref table Dodatna_valuta
+ref table LocalDateTable_1feb98e5-66af-420b-b0c7-dad7ccbb81bf
+ref table Slice_by_prohrom_pl
+ref table LocalDateTable_a7806067-b533-40fb-8e55-1b2a3619a052
+ref table LocalDateTable_b4de4501-503c-41a9-8960-92412a4cd5ad
+ref table LocalDateTable_93ea549e-8eec-4686-b026-dfb912e34e42
+ref table LocalDateTable_9fb94319-f7d6-4619-affc-2aceab7d9883
+ref table LocalDateTable_6c0b45a4-a273-4efa-a553-dbdc24c5938f
+ref table LocalDateTable_a152e2f0-b479-4306-855e-009a4cffd22d
+ref table LocalDateTable_e143da8e-ff66-4086-ac71-6be2a3748079
+ref table LocalDateTable_2ec2d9be-8d9b-4c5b-bf14-0cb7f21ab831
+ref table LocalDateTable_13458f36-cded-40d5-bd21-6e49ac0ab572
+ref table LocalDateTable_d2284244-3881-40a0-99b0-9878a545f309
+ref table LocalDateTable_b497cdae-0a44-41c2-9b77-d8584aeb31c7
+ref table LocalDateTable_a270741f-7c78-420b-a476-0ae021eb9c68
+
+ref cultureInfo en-US
+

@@ -1,0 +1,512 @@
+table b_Ratio
+	lineageTag: 1d1ba760-2946-48d0-9f3d-46830af43de1
+
+	measure 'Racio Indikator CY num' = ```
+			
+			VAR SelectedLine = SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije])
+			VAR DeltaRacio = [delta racio]
+			RETURN
+			    SWITCH (
+			        SelectedLine,
+			        "Broj dana naplate potrazivanja",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Broj dana obrta zaliha",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Broj dana plaćanja dobavljacu",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Cash convertion cycle",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "No of operation cycle",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Amount for op. cycle",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Obrtna sredstva",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "STL and LTL",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "STL and LTL / EBTDA",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "STL and LTL / net profit",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Bruto marža",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Ebit",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Ebitda",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Netmarza",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Brzi ratio likvidnosti",
+			            IF ('b_Ratio'[r. brzi ratio likvidnosti] > 1, 1, -1),
+			        "Lt debt, eq / fa",
+			            IF ('b_Ratio'[r. lt debt, eq / fa] > 1, 1, -1),
+			        "Neto obrtni kapial",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "Opšti ratio likvidnosti",
+			            IF ('b_Ratio'[r. opsti ratio likvidnosti] > 1, 1, -1),
+			        "ROA",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "ROE",
+			            IF (DeltaRacio > 0, 1, -1),
+			        "LT dug / EBTDA",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "LT dug / Ukupan dug",
+			            IF ('b_Ratio'[LT dug / Ukupan dug] > 0.5, 1, -1),
+			        "EQ / Aktiva",
+			            IF ('b_Ratio'[r. EQ / Aktiva] >= 0.33 && 'b_Ratio'[r. EQ / Aktiva] <= 0.67, 1, -1),
+			        "EQ / Ukupan dug",
+			            IF ('b_Ratio'[r. EQ / Ukupan dug] >= 1, 1, IF ('b_Ratio'[r. EQ / Ukupan dug] < 0.45, -1)),
+			        "Total debt / Equity",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Total debt / Ukupan prihod",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Ukupan dug / EBTDA",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Aktiva / ukupan prihod",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Potrazivanja / ukupan prihod",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Prosečan broj dana obrta",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Zalihe / ukupan prihod",
+			            IF (DeltaRacio <= 0, 1, -1),
+			        "Z - score",
+			            IF ('b_Ratio'[r. Z - score] >= 3, 1, IF ([r. Z - score] >= 1.8, 0, -1))
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 241e3915-8310-40e6-b25b-f6c878989e45
+
+	measure 'Vrsta racio broja' = CONCATENATEX(VALUES(c_Racio_brojevi_parametar[Value4]),c_Racio_brojevi_parametar[Value4],", ")
+		lineageTag: 4bd88d46-e931-436b-8f8f-47ee30154935
+
+	measure 'Racio Indikator CY' = ```
+			
+			VAR SelectedLine = SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije])
+			VAR DeltaRacio = [delta racio]
+			RETURN
+			    SWITCH (
+			        SelectedLine,
+			        "Broj dana naplate potrazivanja",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Broj dana obrta zaliha",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Broj dana plaćanja dobavljacu",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Cash convertion cycle",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "No of operation cycle",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Amount for op. cycle",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Obrtna sredstva",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "STL and LTL",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "STL and LTL / EBTDA",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "STL and LTL / net profit",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Bruto marža",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Ebit",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Ebitda",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Netmarza",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Brzi ratio likvidnosti",
+			            IF ('b_Ratio'[r. brzi ratio likvidnosti] > 1, UNICHAR(129001), UNICHAR(128997)),
+			        "Lt debt, eq / fa",
+			            IF ('b_Ratio'[r. lt debt, eq / fa] > 1, UNICHAR(129001), UNICHAR(128997)),
+			        "Neto obrtni kapial",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Opšti ratio likvidnosti",
+			            IF ('b_Ratio'[r. opsti ratio likvidnosti] > 1, UNICHAR(129001), UNICHAR(128997)),
+			        "ROA",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "ROE",
+			            IF (DeltaRacio > 0, UNICHAR(129001), UNICHAR(128997)),
+			        "LT dug / EBTDA",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "LT dug / Ukupan dug",
+			            IF ('b_Ratio'[LT dug / Ukupan dug] > 0.5, UNICHAR(129001), UNICHAR(128997)),
+			        "EQ / Aktiva",
+			            IF ('b_Ratio'[r. EQ / Aktiva] >= 0.33 && 'b_Ratio'[r. EQ / Aktiva] <= 0.67, UNICHAR(129001), UNICHAR(128997)),
+			        "EQ / Ukupan dug",
+			            IF ('b_Ratio'[r. EQ / Ukupan dug] >= 1, UNICHAR(129001), IF ('b_Ratio'[r. EQ / Ukupan dug] < 0.45, UNICHAR(128997))),
+			        "Total debt / Equity",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Total debt / Ukupan prihod",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Ukupan dug / EBTDA",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Aktiva / ukupan prihod",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Potrazivanja / ukupan prihod",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Prosečan broj dana obrta",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Zalihe / ukupan prihod",
+			            IF (DeltaRacio <= 0, UNICHAR(129001), UNICHAR(128997)),
+			        "Z - score",
+			            IF ('b_Ratio'[r. Z - score] >= 3, UNICHAR(129001), IF ([r. Z - score] >= 1.8, UNICHAR(129000), UNICHAR(128997)))
+			    )
+			
+			```
+		lineageTag: d566fe69-8775-4a76-b09f-3b2d7b3e37e6
+
+	measure 'Racio background CY' = ```
+			SWITCH(SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije]),
+			    "Broj dana naplate potrazivanja", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Broj dana obrta zaliha", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Broj dana plaćanja dobavljacu", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Cash convertion cycle", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "No of operation cycle", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Amount for op. cycle", 'b_Ratio'[Amount for op. cycle],
+			    "Obrtna sredstva", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "STL and LTL", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "STL and LTL / EBTDA", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "STL and LTL / net profit", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Bruto marža", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Ebit", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Ebitda", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Netmarza", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Brzi ratio likvidnosti", if('b_Ratio'[r. brzi ratio likvidnosti]>1,"#07BF5A", "#FB7676"),
+			    "Lt debt, eq / fa", if('b_Ratio'[r. lt debt, eq / fa]>1,"#07BF5A", "#FB7676"),
+			    "Neto obrtni kapial", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "Opšti ratio likvidnosti", if('b_Ratio'[r. opsti ratio likvidnosti]>1,"#07BF5A", "#FB7676"),
+			    "ROA", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "ROE", if([delta racio] > 0, "#07BF5A", "#FB7676"),
+			    "LT dug / EBTDA", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "LT dug / Ukupan dug", if('b_Ratio'[LT dug / Ukupan dug]>0.5,"#07BF5A", "#FB7676"),
+			    "EQ / Aktiva", if('b_Ratio'[r. EQ / Aktiva]>=0.33 && [r. EQ / Aktiva] <= 0.67,"#07BF5A", "#FB7676"),
+			    "EQ / Ukupan dug", if( 'b_Ratio'[r. EQ / Ukupan dug] >= 1,"#07BF5A" , if('b_Ratio'[r. EQ / Ukupan dug]<0.45,"#FB7676")),
+			    "Total debt / Equity", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Total debt / Ukupan prihod", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Ukupan dug / EBTDA", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Aktiva / ukupan prihod", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Potrazivanja / ukupan prihod",if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Prosečan broj dana obrta", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Zalihe / ukupan prihod", if([delta racio] <= 0, "#07BF5A", "#FB7676"),
+			    "Z - score", if('b_Ratio'[r. Z - score]>=3, "#07BF5A", if([r. Z - score] >=1.8, "#E8D166", "#FB7676"))
+			)
+			
+			```
+		lineageTag: f53604b3-c43d-4958-b4c1-e8f181020eed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Broj dana naplate potrazivanja prodaja LY' = CALCULATE([Broj dana naplate potrazivanja prodaja],DATEADD('b_Calendar'[Date],-1,YEAR))
+		lineageTag: cddb174d-50e1-4daf-aefd-3c6dbfef427d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Broj dana naplate potrazivanja prodaja' = [m.Potraživanja kumulativ dt]  / [SUM Prihod] * [Broj dana kumulativ]
+		lineageTag: 52f6105f-088f-4c4f-8ff3-fc76c4093a63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Broj dana kumulativ' = ```
+			COUNTROWS(
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		formatString: 0
+		lineageTag: b8885dc4-189e-476d-8199-985f85d257e8
+
+	measure 'm.poslovni prihod kumulativ' = ```
+			CALCULATE(
+			    [m.Poslovni prihodi total dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		lineageTag: 33de2fa3-71ab-451d-a6cb-7909c835ffaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.potrazivanja potrazivanja kumulativ' = ```
+			CALCULATE(
+			    [m.Potrazivanja dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		lineageTag: 267ed6d0-dda4-4756-8294-4522960ff2a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Koeficijent obrta potrazivanja kumulativ' = ```
+			CALCULATE(
+			    [Broj dana naplate potrazivanja],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		lineageTag: 25c63a45-f6f5-437f-a80b-c8e9e5d53316
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Opsti racio likvidnosti kumulativ' = ```
+			CALCULATE(
+			    [r. opsti ratio likvidnosti],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		formatString: 0.00
+		lineageTag: f8bb1ed7-ad89-4037-9906-97247029c1f6
+
+	measure 'r. Z - score' = 1.2*[r. A]+1.4*[r. B]+3.3*[r. C]+0.6*[r. D]+1*[r. E]
+		lineageTag: 9c94b31f-069c-4222-8c7b-6337219b4a3f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. E' = [m.Poslovni prihodi kumulativ forecast]/[m.Total aktiva dt]
+		lineageTag: aa180c9b-e560-409e-b139-971d6f1e371b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. D' = [m.Kapital Ratio dt]/([m.Banke dugorocni dt]+[m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])
+		lineageTag: 25da0971-57f8-463c-b6e7-b05c18210f64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. C' = [m.Poslovni dobitak EBIT kumulativ forecast]/[m.Total aktiva dt]
+		lineageTag: 98d31f99-4868-415e-beac-7a700f4db957
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. B' = [m.Neto dobitak kumulativ forecast]/[m.Total aktiva dt]
+		lineageTag: f1f271c9-63e0-4095-afb9-e34a669cf227
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. A' = [m.Obrtna sredstva]/[m.Total aktiva dt]
+		lineageTag: e5f8a82d-bdcd-4153-bd26-f55fc91c41e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. Aktiva / ukupan prihod' = [m.Total aktiva dt]/[m.Poslovni prihodi kumulativ forecast]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 7. Ratio efikasnosti
+		lineageTag: a86af26a-0100-4c3e-aa67-43ac88bbeb6f
+
+	measure 'r. Zalihe / ukupan prihod' = [m.Zalihe dt]/[m.Poslovni prihodi kumulativ forecast]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 7. Ratio efikasnosti
+		lineageTag: d4623053-b370-4afc-83ab-71ee92571323
+
+	measure 'r. Potrazivanja / ukupan prihod' = [m.Potrazivanja dt]/[m.Poslovni prihodi kumulativ forecast]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 7. Ratio efikasnosti
+		lineageTag: b5dbd249-d96b-4901-b63d-3d9b781ba73f
+
+	measure 'r. prosecan broj dana obrta' = [Broj dana obrta zaliha]+[Broj dana naplate potrazivanja]-[Broj dana plaćanja dobavljacu]
+		displayFolder: 7. Ratio efikasnosti
+		lineageTag: 742f4b0f-ce57-4b12-a77a-cb90fa3e61f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. EQ / Aktiva' = [m.Kapital Ratio dt]/[m.Total aktiva dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: 388d2f3e-5127-4e69-9e01-dda3ff6a5fca
+
+	measure 'r. EQ / Ukupan dug' = [m.Kapital Ratio dt]/([m.Banke dugorocni dt]+[m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: ca5ba2ba-82f1-408e-b124-113eb04baaa1
+
+	measure 'LT dug / Ukupan dug' = [m.Banke dugorocni dt]/([m.Banke dugorocni dt]+[m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: b58b7f93-032b-4e25-93d6-1eed596506ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. Total debt / Equity' = [STL and LTL]/[m.Kapital Ratio dt]
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: b8618786-8f97-40bc-9b15-70ac6364de02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. Total debt / Ukupan prihod' = [STL and LTL]/[m.Poslovni prihodi kumulativ forecast]
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: 49f1cd33-879e-4d31-9214-d8e0f51a4abd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. Ukupan dug / EBTDA' = ([m.Banke dugorocni dt]+[m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])/[m.EBITDA kumulativ forecast]
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: 16d8710f-6046-48b6-9063-1cf58e06c6b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LT dug / EBTDA' = [m.Banke dugorocni dt]/[m.EBITDA kumulativ forecast]
+		displayFolder: 6. Ratio zaduženosti
+		lineageTag: 9f9345e5-e7e7-49df-baf6-503edf13f6bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. ROE' = [m.Neto dobitak kumulativ forecast]/[m.Kapital Ratio dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5. Ratio rentabilnosti
+		lineageTag: 0cedad9d-f5b9-444a-ab40-9e45869f50d7
+
+	measure 'r. ROA' = [m.Neto dobitak kumulativ forecast]/[m.Total aktiva dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5. Ratio rentabilnosti
+		lineageTag: dda8d214-60e8-4279-be03-d34ef5d01dc0
+
+	measure 'r. ROA kum' = ```
+			CALCULATE(
+			    [r. ROA],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5. Ratio rentabilnosti
+		lineageTag: 65b14763-d916-4657-9ef4-486ca33be4ac
+
+	measure 'r. opsti ratio likvidnosti' = ([m.Zalihe dt]+[m.Potrazivanja dt]+[m.Ostala aktiva dt]+[m.Keš dt])/([m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])
+		formatString: 0.00
+		displayFolder: 4. Ratio likvidnosti
+		lineageTag: e74032cf-c154-4a6c-85fe-927210f11242
+
+	measure 'r. brzi ratio likvidnosti' = ([m.Potrazivanja dt]+[m.Ostala aktiva dt]+[m.Keš dt])/([m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt])
+		displayFolder: 4. Ratio likvidnosti
+		lineageTag: 1bcc64cf-afdf-4e9f-9024-da425b78b3f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. lt debt, eq / fa' = ([m.Kapital Ratio dt]+[m.Banke dugorocni dt])/[m.Stalna imovina dt]
+		displayFolder: 4. Ratio likvidnosti
+		lineageTag: 493f9d76-d000-4751-a667-bd5b4c04d892
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'r. Neto obrtni kapial' = [m.Zalihe dt]+[m.Potrazivanja dt]+[m.Ostala aktiva dt]+[m.Keš dt]-[m.Banke kratkorocni dt]-[m.Dobavljaci dt]-[m.Ostala pasiva dt]
+		formatString: #,0
+		displayFolder: 4. Ratio likvidnosti
+		lineageTag: 0d09ec92-0227-47cd-b60a-ef38a3292210
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'r. bruto marza' = [m.Bruto dobit dt]/[m.Poslovni prihodi total dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ratio profitabilnosti
+		lineageTag: 422e6fc5-2842-41d8-bbb5-581b1ec6bb4b
+
+	measure 'r. ebitda' = [m.EBITDA dt]/[m.Poslovni prihodi total dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ratio profitabilnosti
+		lineageTag: d7ef7d4b-ad75-4662-97fc-c06d30fe7e93
+
+	measure 'r. ebit' = [m.EBITDA dt]/[m.Poslovni prihodi total dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ratio profitabilnosti
+		lineageTag: 2a371eff-4f4c-4006-a675-8670eb7fc1ea
+
+	measure 'r. netmarza' = [m.Neto dobit dt] /[m.Poslovni prihodi total dt]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ratio profitabilnosti
+		lineageTag: 6f78de67-9be2-4009-bfcf-0b9c55e73ab9
+
+	measure 'Broj dana obrta zaliha' = [m.Zalihe dt] / ([m.Nabavna vrednost prodate robe dt] + [m.Troskovi materijala i energije dt]) * DISTINCTCOUNT('b_Calendar'[Date])//[Broj dana kumulativ]
+		displayFolder: 1. Pokazatelji aktivnosti
+		lineageTag: bd3d08c6-b4a5-427c-8fb6-afda0ef14945
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Broj dana naplate potrazivanja' = [m.Potrazivanja dt]  / [m.Poslovni prihodi total dt] * DISTINCTCOUNT('b_Calendar'[Date])
+		displayFolder: 1. Pokazatelji aktivnosti
+		lineageTag: 5bce0ed2-f99b-4739-8f70-b650289aaba1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Broj dana plaćanja dobavljacu' = [m.Dobavljaci dt] / ([m.Nabavna vrednost prodate robe dt] + [m.Troskovi materijala i energije dt]) * DISTINCTCOUNT('b_Calendar'[Date])//[Broj dana kumulativ]
+		displayFolder: 1. Pokazatelji aktivnosti
+		lineageTag: b13789f3-4879-4544-98b4-9d7275323275
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cash convertion cycle' = [Broj dana obrta zaliha]+[Broj dana naplate potrazivanja]-[Broj dana plaćanja dobavljacu]
+		displayFolder: 1. Pokazatelji aktivnosti
+		lineageTag: 8b8cc346-36a7-43d2-9742-95868b3c55c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'No of operation cycle' = 365/(([Broj dana obrta zaliha]+[Broj dana naplate potrazivanja]+[Broj dana plaćanja dobavljacu])/3)
+		displayFolder: 1. Pokazatelji aktivnosti
+		lineageTag: 69aac289-6b5e-4f03-9498-33c53b264f19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Obrtna sredstva' = [m.Zalihe dt]+[m.Potrazivanja dt]+[m.Ostala aktiva dt]+[m.Keš dt]
+		formatString: #,0
+		displayFolder: 2. Zaduženost
+		lineageTag: 2c8834b4-bcdc-4628-88fa-4a16cf2eb5b3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Amount for op. cycle' = [m.Poslovni prihodi kumulativ forecast]/[No of operation cycle]
+		formatString: #,0
+		displayFolder: 2. Zaduženost
+		lineageTag: 217e1ce3-1a36-4cb8-81f1-fdf774859a0b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'STL and LTL' = [m.Banke dugorocni dt]+[m.Banke kratkorocni dt]
+		displayFolder: 2. Zaduženost
+		lineageTag: 4b7c950e-660a-429b-8e39-f46fc703db4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'STL and LTL / EBTDA' = [STL and LTL]/[m.EBITDA kumulativ forecast]
+		displayFolder: 2. Zaduženost
+		lineageTag: 776877f4-fd13-43cd-a46f-bf422ccba734
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'STL and LTL / net profit' = [STL and LTL]/[m.Neto dobitak kumulativ forecast]
+		displayFolder: 2. Zaduženost
+		lineageTag: 788dd1f2-c889-4d8b-991b-ffc3b6026369
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: 99d04712-10a3-444e-9edd-3d2b26920409
+		summarizeBy: sum
+		sourceColumn: Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Ratio = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Ratio = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Ratio", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

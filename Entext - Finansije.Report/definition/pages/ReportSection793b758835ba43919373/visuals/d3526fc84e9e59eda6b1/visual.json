@@ -1,0 +1,219 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "d3526fc84e9e59eda6b1",
+  "position": {
+    "x": 617.629179331307,
+    "y": 35.987841945288757,
+    "z": 1000,
+    "height": 613.73860182370822,
+    "width": 620.54711246200611
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "Konto"
+                }
+              },
+              "queryRef": "a Potrazivanja.Konto",
+              "nativeQueryRef": "Konto",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "NazPar"
+                }
+              },
+              "queryRef": "a Potrazivanja.NazPar",
+              "nativeQueryRef": "NazPar",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "VEZNIDOK"
+                }
+              },
+              "queryRef": "a Potrazivanja.VEZNIDOK",
+              "nativeQueryRef": "VEZNIDOK",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a_Potrazivanja"
+                        }
+                      },
+                      "Property": "Saldo col"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a Potrazivanja.Saldo)",
+              "nativeQueryRef": "Sum of Saldo"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a_Potrazivanja"
+                        }
+                      },
+                      "Property": "NazPar"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(a Potrazivanja.NazPar)",
+              "nativeQueryRef": "Count of NazPar"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "a_Potrazivanja"
+                      }
+                    },
+                    "Property": "Saldo col"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "a Potrazivanja.Konto"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "Konto"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "a Potrazivanja.NazPar"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "NazPar"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "a Potrazivanja.VEZNIDOK"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'2043'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "07f863870b586195a47c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "a_Potrazivanja"
+              }
+            },
+            "Property": "DatumValute"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

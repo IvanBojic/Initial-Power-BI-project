@@ -1,0 +1,42 @@
+table 'Unite Choice'
+	lineageTag: 32f39838-b5aa-4202-8851-8a259e14386e
+
+	column Unit
+		dataType: string
+		lineageTag: e1b2ed61-16d6-4e9f-b745-749d909b45f1
+		summarizeBy: none
+		sourceColumn: Unit
+		sortByColumn: SortingOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormattingString
+		dataType: string
+		lineageTag: 84e05a81-4999-40a1-9f93-1d09ddbd24d3
+		summarizeBy: none
+		sourceColumn: FormattingString
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortingOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 443d7cbf-446f-4341-b2cf-8a3c368467d1
+		summarizeBy: sum
+		sourceColumn: SortingOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Unite Choice' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8s3MycnMzytW0lFS1lFWNtDR0TMAsg2VYnWilUIy8kuLE/NSELJ6QJYRWM4vPy8VJgwSNVaKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Unit = _t, FormattingString = _t, SortingOrder = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Unit", type text}, {"FormattingString", type text}, {"SortingOrder", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

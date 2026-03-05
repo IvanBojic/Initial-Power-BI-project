@@ -1,0 +1,253 @@
+table c_Racio_brojevi_parametar
+	lineageTag: a765cd8f-5962-4cd2-8ecc-7002af3a1101
+
+	measure 'Racio dynamic value' = ```
+			SWITCH(SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije]),
+			    "Broj dana naplate potrazivanja", 'b_Ratio'[Broj dana naplate potrazivanja],
+			    "Broj dana obrta zaliha", 'b_Ratio'[Broj dana obrta zaliha],
+			    "Broj dana plaćanja dobavljacu", 'b_Ratio'[Broj dana plaćanja dobavljacu],
+			    "Cash convertion cycle", 'b_Ratio'[Cash convertion cycle],
+			    "No of operation cycle", 'b_Ratio'[No of operation cycle],
+			    "Amount for op. cycle", 'b_Ratio'[Amount for op. cycle],
+			    "Obrtna sredstva", 'b_Ratio'[m.Obrtna sredstva],
+			    "STL and LTL", 'b_Ratio'[STL and LTL],
+			    "STL and LTL / EBTDA", 'b_Ratio'[STL and LTL / EBTDA],
+			    "STL and LTL / net profit", 'b_Ratio'[STL and LTL / net profit],
+			    "Bruto marža", 'b_Ratio'[r. bruto marza],
+			    "Ebit", 'b_Ratio'[r. ebit],
+			    "Ebitda", 'b_Ratio'[r. ebitda],
+			    "Netmarza", 'b_Ratio'[r. netmarza],
+			    "Brzi ratio likvidnosti", 'b_Ratio'[r. brzi ratio likvidnosti],
+			    "Lt debt, eq / fa", 'b_Ratio'[r. lt debt, eq / fa],
+			    "Neto obrtni kapial", 'b_Ratio'[r. Neto obrtni kapial],
+			    "Opšti ratio likvidnosti", 'b_Ratio'[r. opsti ratio likvidnosti],
+			    "ROA", 'b_Ratio'[r. ROA],
+			    "ROE", 'b_Ratio'[r. ROE],
+			    "LT dug / EBTDA", 'b_Ratio'[LT dug / EBTDA],
+			    "LT dug / Ukupan dug", 'b_Ratio'[LT dug / Ukupan dug],
+			    "EQ / Aktiva", 'b_Ratio'[r. EQ / Aktiva],
+			    "EQ / Ukupan dug", 'b_Ratio'[r. EQ / Ukupan dug],
+			    "Total debt / Equity", 'b_Ratio'[r. Total debt / Equity],
+			    "Total debt / Ukupan prihod", 'b_Ratio'[r. Total debt / Ukupan prihod],
+			    "Ukupan dug / EBTDA", 'b_Ratio'[r. Ukupan dug / EBTDA],
+			    "Aktiva / ukupan prihod", 'b_Ratio'[r. Aktiva / ukupan prihod],
+			    "Potrazivanja / ukupan prihod", 'b_Ratio'[r. Potrazivanja / ukupan prihod],
+			    "Prosečan broj dana obrta", 'b_Ratio'[r. prosecan broj dana obrta],
+			    "Zalihe / ukupan prihod", 'b_Ratio'[r. Zalihe / ukupan prihod],
+			    "Z - score", 'b_Ratio'[r. Z - score])
+			
+			```
+		lineageTag: 81eec154-e395-4102-bbfb-1a046f0d6d6e
+
+		formatStringDefinition = ```
+				SWITCH(SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije]),
+				    "Broj dana naplate potrazivanja", "#,###",
+				    "Broj dana obrta zaliha", "#,###",
+				    "Broj dana plaćanja dobavljacu", "#,###",
+				    "Cash convertion cycle", "#,###",
+				    "No of operation cycle", "#,##0.00",
+				    "Amount for op. cycle", "#,###",
+				    "Obrtna sredstva", "#,###",
+				    "STL and LTL", "#,###",
+				    "STL and LTL / EBTDA", "#,##0.00",
+				    "STL and LTL / net profit", "#,##0.00",
+				    "Bruto marža","#,##0.##%",
+				    "Ebit", "#,##0.##%",
+				    "Ebitda", "#,##0.##%",
+				    "Netmarza","#,##0.##%",
+				    "Brzi ratio likvidnosti", "#,##0.00",
+				    "Lt debt, eq / fa", "#,##0.00",
+				    "Neto obrtni kapial", "#,###",
+				    "Opšti ratio likvidnosti", "#,##0.00",
+				    "ROA", "#,##0.##%"  ,
+				    "ROE", "#,##0.##%",
+				    "LT dug / EBTDA","#,##0.00",
+				    "LT dug / Ukupan dug", "#,##0.##%",
+				    "EQ / Aktiva", "#,##0.##%",
+				    "EQ / Ukupan dug", "#,##0.##%",
+				    "Total debt / Equity", "#,##0.##%",
+				    "Total debt / Ukupan prihod", "#,##0.##%",
+				    "Ukupan dug / EBTDA", "#,##0.00",
+				    "Aktiva / ukupan prihod", "#,##0.##%",
+				    "Potrazivanja / ukupan prihod", "#,##0.##%",
+				    "Prosečan broj dana obrta", "#,###",
+				    "Zalihe / ukupan prihod", "#,##0.##%",
+				    "Z - score", "#,##0.00")
+				
+				```
+
+	measure 'Racio dynamic value LY' = CALCULATE(c_Racio_brojevi_parametar[Racio dynamic value], DATEADD('b_Calendar'[Date],-1,YEAR))
+		lineageTag: f630d225-4c7f-4c5e-bf88-900931c1b320
+
+		formatStringDefinition = ```
+				SWITCH(SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije]),
+				    "Broj dana naplate potrazivanja", "#,###",
+				    "Broj dana obrta zaliha", "#,###",
+				    "Broj dana plaćanja dobavljacu", "#,###",
+				    "Cash convertion cycle", "#,###",
+				    "No of operation cycle", "#,##0.00",
+				    "Amount for op. cycle", "#,###",
+				    "Obrtna sredstva", "#,###",
+				    "STL and LTL", "#,###",
+				    "STL and LTL / EBTDA", "#,##0.00",
+				    "STL and LTL / net profit", "#,##0.00",
+				    "Bruto marža","#,##0.##%",
+				    "Ebit", "#,##0.##%",
+				    "Ebitda", "#,##0.##%",
+				    "Netmarza","#,##0.##%",
+				    "Brzi ratio likvidnosti", "#,##0.00",
+				    "Lt debt, eq / fa", "#,##0.00",
+				    "Neto obrtni kapial", "#,###",
+				    "Opšti ratio likvidnosti", "#,##0.00",
+				    "ROA", "#,##0.##%"  ,
+				    "ROE", "#,##0.##%",
+				    "LT dug / EBTDA","#,##0.00",
+				    "LT dug / Ukupan dug", "#,##0.##%",
+				    "EQ / Aktiva", "#,##0.##%",
+				    "EQ / Ukupan dug", "#,##0.##%",
+				    "Total debt / Equity", "#,##0.##%",
+				    "Total debt / Ukupan prihod", "#,##0.##%",
+				    "Ukupan dug / EBTDA", "#,##0.00",
+				    "Aktiva / ukupan prihod", "#,##0.##%",
+				    "Potrazivanja / ukupan prihod", "#,##0.##%",
+				    "Prosečan broj dana obrta", "#,###",
+				    "Zalihe / ukupan prihod", "#,##0.##%",
+				    "Z - score", "#,##0.00")
+				
+				```
+
+	measure 'delta racio' = c_Racio_brojevi_parametar[Racio dynamic value] - c_Racio_brojevi_parametar[Racio dynamic value LY]
+		lineageTag: d0183484-757d-4dd1-9b3b-df1d4b94dac3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Racio dynamic value -2Y' = CALCULATE(c_Racio_brojevi_parametar[Racio dynamic value], DATEADD('b_Calendar'[Date],-2,YEAR))
+		lineageTag: 45b55a7a-0788-4b9e-a5ee-daefd9cb2f0c
+
+		formatStringDefinition = ```
+				SWITCH(SELECTEDVALUE(c_Racio_brojevi_parametar[Naziv linije]),
+				    "Broj dana naplate potrazivanja", "#,###",
+				    "Broj dana obrta zaliha", "#,###",
+				    "Broj dana plaćanja dobavljacu", "#,###",
+				    "Cash convertion cycle", "#,###",
+				    "No of operation cycle", "#,##0.00",
+				    "Amount for op. cycle", "#,###",
+				    "Obrtna sredstva", "#,###",
+				    "STL and LTL", "#,###",
+				    "STL and LTL / EBTDA", "#,##0.00",
+				    "STL and LTL / net profit", "#,##0.00",
+				    "Bruto marža","#,##0.##%",
+				    "Ebit", "#,##0.##%",
+				    "Ebitda", "#,##0.##%",
+				    "Netmarza","#,##0.##%",
+				    "Brzi ratio likvidnosti", "#,##0.00",
+				    "Lt debt, eq / fa", "#,##0.00",
+				    "Neto obrtni kapial", "#,###",
+				    "Opšti ratio likvidnosti", "#,##0.00",
+				    "ROA", "#,##0.##%"  ,
+				    "ROE", "#,##0.##%",
+				    "LT dug / EBTDA","#,##0.00",
+				    "LT dug / Ukupan dug", "#,##0.##%",
+				    "EQ / Aktiva", "#,##0.##%",
+				    "EQ / Ukupan dug", "#,##0.##%",
+				    "Total debt / Equity", "#,##0.##%",
+				    "Total debt / Ukupan prihod", "#,##0.##%",
+				    "Ukupan dug / EBTDA", "#,##0.00",
+				    "Aktiva / ukupan prihod", "#,##0.##%",
+				    "Potrazivanja / ukupan prihod", "#,##0.##%",
+				    "Prosečan broj dana obrta", "#,###",
+				    "Zalihe / ukupan prihod", "#,##0.##%",
+				    "Z - score", "#,##0.00")
+				
+				```
+
+	column Racio_brojevi_parametar
+		lineageTag: 3e19264b-3e3a-4c7c-bbe4-fa29628de08e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Racio_brojevi_parametar Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Racio_brojevi_parametar Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Racio_brojevi_parametar Fields'
+		isHidden
+		lineageTag: f09e04ad-b0ef-46d4-aebb-afe52878762b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Racio_brojevi_parametar Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Racio_brojevi_parametar Order'
+		isHidden
+		formatString: 0
+		lineageTag: b2b02206-d69a-4fe6-a2a6-5e6c9270053c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 6b24d765-2259-4647-bd5b-9ea179186b5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Naziv linije' = c_Racio_brojevi_parametar[Racio_brojevi_parametar]
+		lineageTag: 7bce31b7-0337-4217-891d-57f53391c10f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition c_Racio_brojevi_parametar = calculated
+		mode: import
+		source =
+				{
+				    ("Broj dana naplate potrazivanja", NAMEOF('b_Ratio'[Broj dana naplate potrazivanja]), 0, "Pokazatelji aktivnosti"),
+				    ("Broj dana obrta zaliha", NAMEOF('b_Ratio'[Broj dana obrta zaliha]), 1, "Pokazatelji aktivnosti"),
+				    ("Broj dana plaćanja dobavljacu", NAMEOF('b_Ratio'[Broj dana plaćanja dobavljacu]), 2, "Pokazatelji aktivnosti"),
+				    ("Cash convertion cycle", NAMEOF('b_Ratio'[Cash convertion cycle]), 3, "Pokazatelji aktivnosti"),
+				    ("No of operation cycle", NAMEOF('b_Ratio'[No of operation cycle]), 4, "Pokazatelji aktivnosti"),
+				    ("Amount for op. cycle", NAMEOF('b_Ratio'[Amount for op. cycle]), 5, "Zaduženost"),
+				    ("Obrtna sredstva", NAMEOF('b_Ratio'[m.Obrtna sredstva]), 6, "Zaduženost"),
+				    ("STL and LTL", NAMEOF('b_Ratio'[STL and LTL]), 7, "Zaduženost"),
+				    ("STL and LTL / EBTDA", NAMEOF('b_Ratio'[STL and LTL / EBTDA]), 8, "Zaduženost"),
+				    ("STL and LTL / net profit", NAMEOF('b_Ratio'[STL and LTL / net profit]), 9, "Zaduženost"),
+				    ("Bruto marža", NAMEOF('b_Ratio'[r. bruto marza]), 10, "Profitabilnost"),
+				    ("Ebit", NAMEOF('b_Ratio'[r. ebit]), 11, "Profitabilnost"),
+				    ("Ebitda", NAMEOF('b_Ratio'[r. ebitda]), 12, "Profitabilnost"),
+				    ("Netmarza", NAMEOF('b_Ratio'[r. netmarza]), 13, "Profitabilnost"),
+				    ("Brzi ratio likvidnosti", NAMEOF('b_Ratio'[r. brzi ratio likvidnosti]), 14, "Likvidnost"),
+				    ("Lt debt, eq / fa", NAMEOF('b_Ratio'[r. lt debt, eq / fa]), 15, "Likvidnost"),
+				    ("Neto obrtni kapial", NAMEOF('b_Ratio'[r. Neto obrtni kapial]), 16, "Likvidnost"),
+				    ("Opšti ratio likvidnosti", NAMEOF('b_Ratio'[r. opsti ratio likvidnosti]), 17, "Likvidnost"),
+				    ("ROA", NAMEOF('b_Ratio'[r. ROA]), 18, "Rentabilnost"),
+				    //("r. ROA kum", NAMEOF('Ratio'[r. ROA kum]), 19),
+				    ("ROE", NAMEOF('b_Ratio'[r. ROE]), 20,"Rentabilnost"),
+				    ("LT dug / EBTDA", NAMEOF('b_Ratio'[LT dug / EBTDA]), 21, "Zaduženost"),
+				    ("LT dug / Ukupan dug", NAMEOF('b_Ratio'[LT dug / Ukupan dug]), 22, "Zaduženost"),
+				    ("EQ / Aktiva", NAMEOF('b_Ratio'[r. EQ / Aktiva]), 23, "Zaduženost"),
+				    ("EQ / Ukupan dug", NAMEOF('b_Ratio'[r. EQ / Ukupan dug]), 24, "Zaduženost"),
+				    ("Total debt / Equity", NAMEOF('b_Ratio'[r. Total debt / Equity]), 25, "Zaduženost"),
+				    ("Total debt / Ukupan prihod", NAMEOF('b_Ratio'[r. Total debt / Ukupan prihod]), 26, "Zaduženost"),
+				    ("Ukupan dug / EBTDA", NAMEOF('b_Ratio'[r. Ukupan dug / EBTDA]), 27, "Zaduženost"),
+				    ("Aktiva / ukupan prihod", NAMEOF('b_Ratio'[r. Aktiva / ukupan prihod]), 28, "Efikasnost"),
+				    ("Potrazivanja / ukupan prihod", NAMEOF('b_Ratio'[r. Potrazivanja / ukupan prihod]), 29, "Efikasnost"),
+				    ("Prosečan broj dana obrta", NAMEOF('b_Ratio'[r. prosecan broj dana obrta]), 30, "Efikasnost"),
+				    ("Zalihe / ukupan prihod", NAMEOF('b_Ratio'[r. Zalihe / ukupan prihod]), 31, "Efikasnost"),
+				    ("Z - score", NAMEOF('b_Ratio'[r. Z - score]), 32, "Z - Score")
+				}
+
+	annotation PBI_Id = fbb105e03db3491eb2364f1071f12ec5
+

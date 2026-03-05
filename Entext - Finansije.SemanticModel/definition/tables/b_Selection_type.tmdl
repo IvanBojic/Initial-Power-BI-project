@@ -1,0 +1,24 @@
+table b_Selection_type
+	lineageTag: 46f9ee68-0719-4891-b4f3-747cb90e6572
+
+	column 'Selection type'
+		dataType: string
+		lineageTag: 436eef1d-a661-46b8-9f2c-4e01a6658fe5
+		summarizeBy: none
+		sourceColumn: Selection type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Selection_type-6372116e-8a71-44f9-919c-ebacbf1dd4fd = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCijKz00tUYrViVbyzs/JPNKbmZcI5gWFOoNpVQUgSxci5ptYDGTEAgA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Selection type" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Selection type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,62 @@
+table 'Bilans stanja parametar dt'
+	lineageTag: daa1e088-d37b-4a2d-87de-591bea692a4f
+
+	measure 'Bilans stanja parametar LY' = CALCULATE(SUMX('Bilans stanja parametar dt','Bilans stanja parametar dt'[Bilans stanja parametar dt]),DATEADD('b_Calendar'[Date],-1,YEAR))
+		formatString: 0
+		lineageTag: ccfd416b-9598-43db-b7e4-a088521ce9ea
+
+	column 'Bilans stanja parametar dt'
+		lineageTag: 2da24063-23d8-474c-953c-a0c059622276
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Bilans stanja parametar Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Bilans stanja parametar Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bilans stanja parametar Fields'
+		isHidden
+		lineageTag: 6a12416f-4f38-4ec6-a5ee-e8123ef15fc5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Bilans stanja parametar Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bilans stanja parametar Order'
+		isHidden
+		formatString: 0
+		lineageTag: 05d928d7-9ab6-4148-b249-c8ed2ee21f16
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bilans stanja parametar dt' = calculated
+		mode: import
+		source =
+				{
+				    ("Stalna imovina", NAMEOF([DM Stalna imovina dt]), 0),
+				    ("Zalihe", NAMEOF([DM Zalihe dt]), 1),
+				    ("Potraživanja", NAMEOF([DM Potraživanja dt]), 2),
+				    ("Keš", NAMEOF([DM Keš dt]), 3),
+				    ("Ostala aktiva", NAMEOF([DM Ostala aktiva dt]), 4),
+				    ("Total aktiva", NAMEOF([DM Total aktiva dt]), 5),
+				    ("Kapital", NAMEOF([DM Kapital dt]), 6),
+				    ("Banke dugoročni", NAMEOF([DM Banke dugoročni dt]), 7),
+				    ("Banke kratkoročni", NAMEOF([DM Banke kratkoročni dt]), 8),
+				    ("Dobavljači", NAMEOF([DM Dobavljači dt]), 9),
+				    ("Ostala pasiva", NAMEOF([DM Ostala pasiva dt]), 10),
+				    ("Total pasiva", NAMEOF([DM Total pasiva dt]), 11)
+				}
+
+	annotation PBI_Id = 5af47d31c8c9438e982f0fbc51b5395d
+

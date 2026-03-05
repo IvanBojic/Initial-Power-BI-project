@@ -1,0 +1,390 @@
+table b_Aged_Debtor_Groups
+	lineageTag: 829492ad-6513-4971-9e97-3aaef61e8d3e
+
+	measure 'Invoice date' =
+			
+			CALCULATE(
+			    MIN(a_Potrazivanja[DatumKnjizenjaFN]),
+			    ALLSELECTED(a_Potrazivanja[DatumKnjizenjaFN])
+			)
+		formatString: General Date
+		lineageTag: 6e16a63d-3b20-40ca-a044-98002b825fc3
+
+	measure 'Due date' =
+			var regul =
+			CALCULATE(
+			    MIN(a_Potrazivanja[DatumDospeca]),
+			    ALLSELECTED(a_Potrazivanja[DatumDospeca])
+			)
+			
+			var added = CALCULATE(
+			    MIN(a_Potrazivanja[Datum valute dodatno]),
+			    ALLSELECTED(a_Potrazivanja[Datum valute dodatno])
+			)
+			
+			return if([Dodatna valuta selected] = "Sa dodatnom valutom", added, regul)
+		lineageTag: 99474ed9-9de3-4ca2-9e80-187ce8ca0e13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Days Ago' =
+			var max_date = max('b_Calendar'[Date])
+			return IF(AND([Invoice date] < max_date, [Due date] < max_date),
+			DATEDIFF(max_date,[Invoice date],DAY),
+			BLANK() )
+		formatString: 0
+		lineageTag: afadb0c5-628f-4072-9da0-ff4eda03b07a
+
+	measure 'Days Left' = ```
+			/*
+			IF(AND([Invoice date] <= TODAY(), [Due date] > TODAY()),
+			if([Due date]=TODAY(),1,DATEDIFF(TODAY(),[Due date],DAY)),
+			BLANK() )*/
+			
+			
+			VAR Due = [Due date]
+			RETURN
+			IF (
+			    [Invoice date] <= [ref_date] && Due > [ref_date],
+			    DATEDIFF ( [ref_date], Due, DAY ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5761c74f-3f49-4724-b646-fb02733f0ccf
+
+	measure 'Days Left 2' = ```
+			
+			IF(
+			    AND([Invoice date] <=[ref_date], [Due date] <= [ref_date]),
+			    IF([Due date] = [ref_date], 1, DATEDIFF([Due date], [ref_date], DAY)),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 47b76dcb-296a-496f-8ca2-2aa8924ee8b0
+
+	measure Potraživanja = CALCULATE([p.saldo],FILTER(Potrazivanja,Potrazivanja[Konto] = "204000"))
+		formatString: #,0
+		lineageTag: 82e89085-e7d5-4d06-b920-ac631dc4ec83
+
+	measure 'Receivables Per Group' = ```
+			/*CALCULATE(sum(a_Potrazivanja[Saldo zatv]),
+			FILTER(a_Potrazivanja,
+			COUNTROWS(
+			    FILTER('b_Aged_Debtor_Groups',
+			    [Days Left] >= 'b_Aged_Debtor_Groups'[Min] && 
+			    [Days Left] <= 'b_Aged_Debtor_Groups'[Max]))>0))*/
+			
+			// VAR _min = MIN('b_Aged_Debtor_Groups'[Min])
+			// VAR _max = MAX('b_Aged_Debtor_Groups'[Max])
+			// RETURN
+			// CALCULATE(
+			//     SUM(a_Potrazivanja[Saldo zatv]),
+			//     KEEPFILTERS(
+			//         FILTER(
+			//             a_Potrazivanja,
+			//             [Days Left] >= _min &&
+			//             [Days Left] <= _max
+			//         )
+			//     )
+			// )
+			VAR MinBoundary = MIN('b_Aged_Debtor_Groups'[Min])
+			VAR MaxBoundary = MAX('b_Aged_Debtor_Groups'[Max])
+			RETURN
+			CALCULATE(
+			    [m.saldo r],
+			    FILTER(
+			        'a_Potrazivanja',
+			      a_Potrazivanja[Dospelo/Nedospelo] = "Dospelo"
+			    ))
+			
+			
+			```
+		lineageTag: 25f5ab71-4330-4ef2-8979-a7a4c4a10c08
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Selected date' =
+			
+			CALCULATE(
+			    MIN('b_Calendar'[Date]),
+			    ALLSELECTED('b_Calendar'[Date])
+			)
+		formatString: General Date
+		lineageTag: 66c9b3d7-6e3b-4083-9a2c-86491445d197
+
+	measure 'Receivables Per Group 2' = ```
+			
+			/*CALCULATE(sum(a_Potrazivanja[Saldo zatv]),
+			FILTER(a_Potrazivanja,
+			COUNTROWS(
+			    FILTER('b_Aged_Debtor_Groups',
+			    [Days Left 2] >= 'b_Aged_Debtor_Groups'[Min] && 
+			    [Days Left 2] <= 'b_Aged_Debtor_Groups'[Max]))>0))*/
+			
+			VAR MinBoundary = MIN('b_Aged_Debtor_Groups'[Min])
+			VAR MaxBoundary = MAX('b_Aged_Debtor_Groups'[Max])
+			RETURN
+			CALCULATE(
+			    [m.saldo r],
+			    FILTER(
+			        'a_Potrazivanja',
+			a_Potrazivanja[Dospelo/Nedospelo] = "Nedospelo"
+			    )
+			)
+			
+			
+			```
+		lineageTag: b9268f9b-5567-4ee1-a26e-9e1afbaa2132
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Total receivables' = ROUND([Receivables Per Group]+[Receivables Per Group 2],1)
+		lineageTag: 11bfd59c-30bd-4eac-85dd-78caa67cf03d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure Naplata = CALCULATE(sum('a_Glavna_knjiga'[IznPot]),FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[SifGruKon] = "A4"))
+		lineageTag: 51ed0ae1-7ee1-44c5-93a4-ae4979a16a01
+
+	measure 'Naplata vs prodaja' = [Naplata]/sum(Prodaja[IznNto])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 860037d7-bbb6-4b30-968f-f9726bd935b4
+
+	measure ref_date = TODAY() //date(2026,1,28)
+		formatString: General Date
+		lineageTag: 8279b3db-706f-4391-bc86-37d89cfab643
+
+	measure 'Days Left 2 obaveze' =
+			var max_date = max('b. Calendar'[Date])
+			RETURN IF(AND([Invoice date obaveze] <= max_date, [Due date obaveze] <= max_date),
+			DATEDIFF([Due date obaveze],max_date,DAY),
+			BLANK() )
+		lineageTag: 9dfe9ae1-278b-4578-bbaf-412e025d46b3
+
+	measure 'Dospelo group 1' = ```
+			/*CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 1)*/
+			
+			CALCULATE (
+			    [Receivables Per Group],
+			    KEEPFILTERS ( 'b_Aged_Debtor_Groups'[Sort Order] = 1 )
+			)
+			
+			
+			```
+		displayFolder: Dospelo - grupe
+		lineageTag: bae3dfd6-8217-41ba-acce-6eb717ae262d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 2' = ```
+			/*CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 2)*/
+			
+			CALCULATE (
+			    [Receivables Per Group],
+			    KEEPFILTERS ( 'b_Aged_Debtor_Groups'[Sort Order] = 2 )
+			)
+			
+			```
+		displayFolder: Dospelo - grupe
+		lineageTag: 1eafd17f-3f21-4da2-b58e-dc138f9b2e6b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 3' = CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 3)
+		displayFolder: Dospelo - grupe
+		lineageTag: 2e6dc763-4b59-450d-8090-16d2fe1844f1
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 4' = CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 4)
+		displayFolder: Dospelo - grupe
+		lineageTag: 0dadf927-adfd-4ed9-a9e4-710da4fbe746
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 5' = CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 5)
+		displayFolder: Dospelo - grupe
+		lineageTag: 3e3926ff-8ec6-4a7f-97e4-42cdf3e2865b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 6' = CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 6)
+		displayFolder: Dospelo - grupe
+		lineageTag: 8dfeeb8f-e149-41e6-ba0f-545633a78e1a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Prosecna potrazivanja' =
+			
+			var dat = values('b_Calendar'[Date])
+			var addc = ADDCOLUMNS(dat, "Potrazivanje", [Total receivables])
+			RETURN AVERAGEX(addc,[Potrazivanje])
+		formatString: #,0
+		lineageTag: 6f7d364e-8596-4883-8e37-b4e0582409ec
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Prosecan RUC' =
+			
+			[SUM RUC]
+		formatString: #,0
+		lineageTag: b22395e8-403f-486e-927d-444eed9f6758
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ROCE = [Prosecan RUC]/[Prosecna potrazivanja]
+		lineageTag: a31e1e6c-8666-4556-8283-fefbc3ea4bec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Starije od 5 dana' = [Receivables Per Group] - [Dospelo group 1]
+		displayFolder: Van valute struktura
+		lineageTag: b6b7afef-6b29-4c9e-bf90-d8714f6dd781
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Starije od 10 dana' = [Receivables Per Group] - [Dospelo group 1] - [Dospelo group 2]
+		displayFolder: Van valute struktura
+		lineageTag: 5b7356ad-0ca0-4d6b-a7a7-80258bd252a1
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Starije od 20 dana' = [Receivables Per Group] - [Dospelo group 1] - [Dospelo group 2] - [Dospelo group 3]
+		displayFolder: Van valute struktura
+		lineageTag: 005e5698-4d76-4a65-aace-0419840bfbdd
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Starije od 30 dana' = [Receivables Per Group] - [Dospelo group 1] - [Dospelo group 2] - [Dospelo group 3] - [Dospelo group 4]
+		displayFolder: Van valute struktura
+		lineageTag: 2cbee464-d17d-4e4b-9f11-b758e046590e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Starije od 60 dana' = [Receivables Per Group] - [Dospelo group 1] - [Dospelo group 2] - [Dospelo group 3] - [Dospelo group 4] - [Dospelo group 5]
+		displayFolder: Van valute struktura
+		lineageTag: 910980f2-55a1-4b94-a26f-9706d4f624d7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 7' = CALCULATE([Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 7)
+		displayFolder: Dospelo - grupe
+		lineageTag: 8239cd15-8dd5-46df-b59f-cb164ceab9e3
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure '0 Days Ago' =
+			
+			IF(AND([0 Invoice date] < TODAY (), [0 Due date] < TODAY ()),
+			DATEDIFF(TODAY(),[0 Invoice date],DAY),
+			BLANK() )
+		formatString: 0
+		lineageTag: f665b10c-fb25-4bf9-bdd9-43e04a4996c5
+
+	measure '0 Days Left' =
+			
+			IF(AND([0 Invoice date] <= TODAY(), [0 Due date] > TODAY()),
+			if([0 Due date]=TODAY(),1,DATEDIFF(TODAY(),[0 Due date],DAY)),
+			BLANK() )
+		formatString: 0
+		lineageTag: b78cc2ca-09c6-4f4d-85c9-c9e5760bc9cf
+
+	measure '0 Days Left 2' =
+			
+			IF(AND([0 Invoice date] <= TODAY(), [0 Due date] <= TODAY()),
+			if([0 Due date]=TODAY(),1,DATEDIFF([0 Due date],TODAY(),DAY)),//DATEDIFF([Due date],TODAY(),DAY),
+			BLANK() )
+		formatString: 0
+		lineageTag: 52bcbd73-4bca-40f5-9709-1ebbd0b73426
+
+	measure '0 Due date' =
+			var regul =
+			CALCULATE(
+			    MIN(a_Dobavljaci[DatumDospeca]),
+			    ALLSELECTED(a_Dobavljaci[DatumDospeca])
+			)
+			
+			var added = CALCULATE(
+			    MIN(a_Dobavljaci[Datum valute dodatno]),
+			    ALLSELECTED(a_Dobavljaci[Datum valute dodatno])
+			)
+			
+			return if([Dodatna valuta selected] = "Sa dodatnom valutom", added, regul)
+		formatString: General Date
+		lineageTag: 9effc13c-fbaf-4241-beab-6bf636519a36
+
+	measure '0 Invoice date' =
+			
+			CALCULATE(
+			    MIN(a_Dobavljaci[DatumKnjizenjaFN]),
+			    ALLSELECTED(a_Dobavljaci[DatumKnjizenjaFN].[Date])
+			)
+		formatString: General Date
+		lineageTag: 60edfc3b-2638-41bf-bfc5-89951ae9279c
+
+	measure 'Ucesce dospelih' = DIVIDE( [Receivables Per Group new] , [Total receivables new], BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6dbcc565-6176-495b-8de4-1e86aeda3df8
+
+	measure 'Potražni saldo' =
+			// CALCULATE([m.saldo],FILTER(Finansijski,Finansijski[15. Konto] = "20400"))
+			sum(a_Potrazivanja[Saldo])
+		lineageTag: 9f88dfc3-b9d7-4f40-a422-7ec67017f770
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Groups
+		dataType: string
+		lineageTag: f6d97a3d-2f5d-4f5f-a4ea-a5146263e45e
+		summarizeBy: none
+		sourceColumn: Groups
+		sortByColumn: 'Sort Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 761ec056-b837-4db3-8dc2-ca35a0a8ecc7
+		summarizeBy: sum
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		dataType: int64
+		formatString: 0
+		lineageTag: 576af08d-d403-4a1b-85a7-3122b46411d7
+		summarizeBy: sum
+		sourceColumn: Min
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fa70519-6f59-479a-bdff-8af883764af0
+		summarizeBy: sum
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Aged_Debtor_Groups-c22e052c-0053-40f6-bb10-5fe96b7c6363 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Rc4xDoAwCAXQqxBW26SlFuPuLZoOnsHJ29tfFEn+wssPtMaZIlU6zvviwPlN5R4a66CcPpMRhaeJGUVxLRBUxVjAxXmFgItxAatzhYDVeEik3RlnFbwbLz9t2M630xzu/QE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Groups = _t, #"Sort Order" = _t, Min = _t, Max = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Groups", type text}, {"Sort Order", Int64.Type}, {"Min", Int64.Type}, {"Max", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

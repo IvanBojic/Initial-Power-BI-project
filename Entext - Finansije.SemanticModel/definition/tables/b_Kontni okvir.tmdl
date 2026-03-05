@@ -1,0 +1,82 @@
+table 'b_Kontni okvir'
+	lineageTag: b89ac428-9d2c-416a-b693-089c0b2ca33e
+
+	column Klasa
+		dataType: string
+		lineageTag: 0a443134-4ef8-4684-a43b-f4410f33904f
+		summarizeBy: none
+		sourceColumn: Klasa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Naziv klase'
+		dataType: string
+		lineageTag: b66b31b8-3dbe-4afb-af9a-1eb01fa8df6d
+		summarizeBy: none
+		sourceColumn: Naziv klase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupa
+		dataType: string
+		lineageTag: 059862b6-f783-4669-a5f5-7a2f3d4d6891
+		summarizeBy: none
+		sourceColumn: Grupa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Naziv grupe'
+		dataType: string
+		lineageTag: 3570b67c-23aa-44fe-895d-364469e4e616
+		summarizeBy: none
+		sourceColumn: Naziv grupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Podgrupa
+		dataType: string
+		lineageTag: b663ff10-d6fd-4865-aa44-d7a9273f370d
+		summarizeBy: none
+		sourceColumn: Podgrupa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Naziv podgrupe'
+		dataType: string
+		lineageTag: 5c5d2160-b0d2-4542-843f-1b00e1f51fff
+		summarizeBy: none
+		sourceColumn: Naziv podgrupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mbilans
+		dataType: string
+		lineageTag: 8088cbf3-5b86-4f68-b44f-5aac08b9c3a5
+		summarizeBy: none
+		sourceColumn: Mbilans
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mkategorija
+		dataType: string
+		lineageTag: 447d0e34-81f7-4c30-af20-a974a36a2ea4
+		summarizeBy: none
+		sourceColumn: Mkategorija
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'b_Kontni okvir' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(Web.Contents("https://bcegroupdoo-my.sharepoint.com/personal/aleksandar_bcegroup_rs/Documents/BCE%20GROUP%20DOO/9%20-%20Development/Book.xlsx"), null, true),
+				    #"Kontni okvir_Sheet" = Source{[Item="Kontni okvir",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Kontni okvir_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Podgrupa", type text}, {"Grupa", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

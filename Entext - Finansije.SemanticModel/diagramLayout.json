@@ -1,0 +1,368 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 2.5483597291591238,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 7336.64832037523,
+            "y": 0
+          },
+          "nodeIndex": "Bilans_uspeha_parametar_kumulativ DT",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 8188.64832037523,
+            "y": 0
+          },
+          "nodeIndex": "Bilans_uspeha_parametar_kumulativ",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 8756.6483203752286,
+            "y": 0
+          },
+          "nodeIndex": "Bilans stanja parametar dt",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 9040.6483203752286,
+            "y": 0
+          },
+          "nodeIndex": "Bilans stanja parametar ds",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 6313.2688540252229,
+            "y": 0
+          },
+          "nodeIndex": "Unite Choice",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 2002.5678761525483,
+            "y": 746.0251723204226
+          },
+          "nodeIndex": "Sifarnik_kupci",
+          "nodeLineageTag": "8ca74bd7-253a-4cd2-bb2f-db88ccd55035",
+          "size": {
+            "height": 752.05828737007892,
+            "width": 234
+          },
+          "zIndex": 33
+        },
+        {
+          "location": {
+            "x": 12164.648320375229,
+            "y": 500.450827398844
+          },
+          "nodeIndex": "vwPowerBIKurs",
+          "nodeLineageTag": "6ac4bec6-5ecb-4411-baa7-6bb3b58c9368",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 367.47630351099264
+          },
+          "nodeIndex": "a_Glavna_knjiga",
+          "nodeLineageTag": "e8de187a-5148-4573-b7c1-9b9f479f6581",
+          "size": {
+            "height": 728.6024365447588,
+            "width": 471.015172282816
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 930.86353271409541,
+            "y": 16.021522712557953
+          },
+          "nodeIndex": "a_Dobavljaci",
+          "nodeLineageTag": "538c3738-9ded-4982-bc36-f17ff11a2c78",
+          "size": {
+            "height": 270.47398333333331,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 556.27954638526376,
+            "y": 172.15256748759629
+          },
+          "nodeIndex": "a_Potrazivanja",
+          "nodeLineageTag": "7d599c3d-a55a-4554-ab76-3f63f03161fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 286.53178025164505,
+            "y": 0
+          },
+          "nodeIndex": "b_Selection_type",
+          "nodeLineageTag": "46f9ee68-0719-4891-b4f3-747cb90e6572",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 6682.9585872002262,
+            "y": 0
+          },
+          "nodeIndex": "b_vwPowerBIKurs",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 10176.648320375229,
+            "y": 0
+          },
+          "nodeIndex": "b_Cash_flow",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2249.7453755980168,
+            "y": 0
+          },
+          "nodeIndex": "b_Last_Refreshed",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 10460.648320375229,
+            "y": 0
+          },
+          "nodeIndex": "b_Ratio",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 6029.2688540252229,
+            "y": 0
+          },
+          "nodeIndex": "b_NPL_lines",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 915.92230987550488,
+            "y": 984.29642987833779
+          },
+          "nodeIndex": "b_Aged_Debtor_Groups",
+          "nodeLineageTag": "829492ad-6513-4971-9e97-3aaef61e8d3e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "b_Calendar",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 32
+        },
+        {
+          "location": {
+            "x": 11312.648320375229,
+            "y": 644.29759056127659
+          },
+          "nodeIndex": "b_DU_PONT",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 8472.6483203752286,
+            "y": 0
+          },
+          "nodeIndex": "b_Linije_bilansa_stanja",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 542.63619900108631,
+            "y": 0
+          },
+          "nodeIndex": "b_Nacin_posmatranja_izveštaja",
+          "nodeLineageTag": "b3c531ae-2a48-4367-9911-8d2403139ead",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 7620.64832037523,
+            "y": 0
+          },
+          "nodeIndex": "b_Selected_currency",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 11028.648320375229,
+            "y": 572.29759056127659
+          },
+          "nodeIndex": "b_Kontni okvir",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 11596.648320375229,
+            "y": 512.450827398844
+          },
+          "nodeIndex": "b_BU MS",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 10744.648320375229,
+            "y": 0
+          },
+          "nodeIndex": "c_Racio_brojevi_parametar",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 9324.6483203752286,
+            "y": 0
+          },
+          "nodeIndex": "Slice by rows GK",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 13300.648320375229,
+            "y": 565.6607956791687
+          },
+          "nodeIndex": "Dodatna_valuta",
+          "nodeLineageTag": "a1753d78-d86f-42ce-9cc1-a841242590f9",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 13868.648320375229,
+            "y": 541.6607956791687
+          },
+          "nodeIndex": "Slice_by_prohrom_pl",
+          "nodeLineageTag": "f37a92e7-f83d-4c4b-871b-adda44f7844b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 23
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 78.4818554898423,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

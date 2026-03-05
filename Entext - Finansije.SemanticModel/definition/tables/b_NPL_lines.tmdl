@@ -1,0 +1,1903 @@
+table b_NPL_lines
+	lineageTag: 6e2d4139-d7e5-43fc-a215-3c2cf1d4c8ce
+
+	measure 'm.Prihodi od prodaje robe dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "60"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: 8f0ae8b7-6472-4986-b657-f1be8622169e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od prodaje proizvoda i usluga dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "61"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: f1a523e1-c908-4128-b41f-d7edbcf676fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od aktiviranja učinaka i robe dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "62"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: 5b2e8a15-33bd-4ecf-b1e3-7f48779c9958
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Promena vrednosti zaliha učinaka dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "63"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: 9f8e8c33-0d9b-4f72-aa78-93e23369306b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od premija, subvencija, dotacija, donacija i sl. dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "64"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: 87def924-c7ce-4b72-94f7-c6815a43c529
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Drugi poslovni prihodi dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "65"))
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: bc4de56b-1737-4f5e-b892-4b5f30bd9513
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Poslovni prihodi total dt' = [m.Prihodi od prodaje robe dt]+[m.Prihodi od prodaje proizvoda i usluga dt]+[m.Prihodi od aktiviranja učinaka i robe dt]+[m.Promena vrednosti zaliha učinaka dt]+[m.Prihodi od premija, subvencija, dotacija, donacija i sl. dt]+[m.Drugi poslovni prihodi dt]
+		displayFolder: 1. Poslovni prihodi DT
+		lineageTag: 84b45bae-13b2-41c3-8608-bd21e4c0b98c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Nabavna vrednost prodate robe dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "50"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: daa3641d-c181-4b53-a729-163d1fdcae3b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi materijala i energije dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "51"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 80254ede-6913-4a96-ba7f-4a8ba0af0ce3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Bruto dobit dt' = [m.Poslovni prihodi total dt]-[m.Nabavna vrednost prodate robe dt]-[m.Troskovi materijala i energije dt]
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 32a16b76-0024-4de7-a81a-780c71885296
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi zaposlenih dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "52"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 4f19c3fe-661d-450a-8bb7-83a4b9c875b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi proizvodnih usluga dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "53"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 70574623-88eb-41fa-83a2-685a0bca91f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi amortizacije i rezervisanja dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "54"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 70896ea1-04e0-4742-9a2c-2e8dba84b49b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Nematerijalni troskovi dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "55"))
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 3f3d999c-836d-4ce2-9148-70e3ac6582b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Poslovni rashodi total dt' = [m.Nabavna vrednost prodate robe dt]+[m.Troskovi materijala i energije dt]+[m.Troskovi zaposlenih dt]+[m.Troskovi proizvodnih usluga dt]+[m.Troskovi amortizacije i rezervisanja dt]+[m.Nematerijalni troskovi dt]
+		displayFolder: 2. Poslovni rashodi DT
+		lineageTag: 26cb4445-f7c5-4824-9fcf-0c6a0abb75a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBITDA dt' = [m.Poslovni prihodi total dt]-[m.Poslovni rashodi total dt]+[m.Troskovi amortizacije i rezervisanja dt]
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 2957ec79-45cd-4dce-b9d1-3bb581af4a27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBIT dt' = [m.Poslovni prihodi total dt]-[m.Poslovni rashodi total dt]
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 8c21552e-80c4-469b-aa4c-0dc7b09862a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Finansijski prihodi dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "66"))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 01f88810-3895-4ff9-b946-88110633913e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Finansijski rashodi dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "56"))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 56d1583d-87bd-4856-9ca3-6bb64f299ee7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostali prihodi dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"67", "68", "69"} && 'a_Glavna_knjiga'[Grupa_konta_3] <> "699"))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 6785a706-d07e-49dd-9e69-2a71d8ce3e9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostali rashodi dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"57", "58", "59"} && 'a_Glavna_knjiga'[Grupa_konta_3] <> "599"))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 33cef819-9e15-4f25-8cbd-07ff71274561
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBT dt' = [m.EBIT dt]+[m.Finansijski prihodi dt]-[m.Finansijski rashodi dt]+[m.Ostali prihodi dt]-[m.Ostali rashodi dt]
+		displayFolder: 3. Ostali measures DT
+		lineageTag: cc98ad26-82a0-460c-a3e0-06be91d4ad28
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Neto dobit dt' = [m.EBT dt]*0.85
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 42bd2c4b-91a8-4b8a-943a-ea8e3f8ccec7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value PL dt' = ```
+			SWITCH(
+			        SELECTEDVALUE('b_NPL_lines'[NPL line]),
+			        "Prihodi od prodaje robe", [m.Prihodi od prodaje robe dt],
+			        "Prihodi od prodaje proizvoda i usluga", [m.Prihodi od prodaje proizvoda i usluga dt],
+			        "Prihodi od aktiviranja učinaka i robe", [m.Prihodi od aktiviranja učinaka i robe dt],
+			        "Promena vrednosti zaliha učinaka", [m.Promena vrednosti zaliha učinaka dt],
+			        "Prihodi od premija, subvencija, dotacija, donacija i sl.", [m.Prihodi od premija, subvencija, dotacija, donacija i sl. dt],
+			        "Drugi poslovni prihodi", [m.Drugi poslovni prihodi dt],
+			        "Poslovni prihodi", [m.Poslovni prihodi total dt], 
+			        "Nabavna vrednost prodate robe", [m.Nabavna vrednost prodate robe dt], 
+			        "Troskovi materijala i energije", [m.Troskovi materijala i energije dt],
+			        "Bruto dobit", [m.Bruto dobit dt],
+			        "Troskovi zaposlenih", [m.Troskovi zaposlenih dt],
+			        "Troskovi proizvodnih usluga", [m.Troskovi proizvodnih usluga dt],
+			        "Troškovi amortizacije i rezervisanja", [m.Troskovi amortizacije i rezervisanja dt],
+			        "Nematerijalni troškovi", [m.Nematerijalni troskovi dt],
+			        "Poslovni rashodi", [m.Poslovni rashodi total dt],
+			        "EBITDA", [m.EBITDA dt],
+			        "EBIT", [m.EBIT dt],
+			        "Finansijski prihodi", [m.Finansijski prihodi dt],
+			        "Finansijski rashodi", [m.Finansijski rashodi dt],
+			        "Ostali prihodi", [m.Ostali prihodi dt],
+			        "Ostali rashodi", [m.Ostali rashodi dt],
+			        "EBT", [m.EBT dt],
+			        "Neto dobit", [m.Neto dobit dt])
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 474b8ac0-b5fb-492f-8a02-6671aea74245
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL LY dt' = CALCULATE([Value PL dt],DATEADD('b_Calendar'[Date],-1,YEAR))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: ce2457ae-3ffb-4b97-a493-e01f541fffd4
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL -2Y dt' = CALCULATE([Value PL dt],DATEADD('b_Calendar'[Date],-2,YEAR))
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 287d342d-25e6-4b54-b8db-04d30c39ae9d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL -3Y dt' = ```
+			//CALCULATE([Value PL dt],DATEADD('b. Calendar'[Date],-3,YEAR))
+			CALCULATE(
+			    [Value PL dt],
+			    DATEADD('b_Calendar'[Date], -3, YEAR)
+			)
+			
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 15a49b33-c829-41b3-8272-ad0fe1a73d70
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL -2Y kumulativ dt' = ```
+			
+			
+			CALCULATE(
+			    [Value PL -2Y dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 19d8d5e4-4dda-465f-874a-44821ece6521
+
+		formatStringDefinition = " "
+
+	measure 'Value PL -3Y kumulativ dt' = ```
+			
+			
+			CALCULATE(
+			    [Value PL -3Y dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 5d17a781-c385-4e50-9d10-7320a7201d52
+
+		formatStringDefinition = " "
+
+	measure 'Value PL kumulativ dt' = ```
+			
+			
+			CALCULATE(
+			    [Value PL dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 6e6ed487-23ac-4d2e-a8fb-617e312a278d
+
+		formatStringDefinition = " "
+
+	measure 'Value PL LY kumulativ dt' = ```
+			
+			
+			CALCULATE(
+			    [Value PL LY dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: e6d27c1a-5cdc-42ea-806d-eafac84c29f6
+
+		formatStringDefinition = " "
+
+	measure 'Delta value PL dt' = [Value PL dt]-[Value PL LY dt]
+		displayFolder: 3. Ostali measures DT
+		lineageTag: 984c39b5-351d-43b4-8df8-8235a7e38c95
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'delta perc value PL dt' =
+			var ly = [Value PL LY dt]
+			var cy = [Value PL dt]
+			 return if(ly<>0, (cy/ly)-1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ostali measures DT
+		lineageTag: fa4907f2-127a-45d4-b500-d16e7210d07d
+
+	measure 'Indikator bilans uspeha dt' = ```
+			
+			  var delta = [delta perc value PL dt]
+			  return if(not(ISBLANK(delta)),
+			  if( SELECTEDVALUE('b_NPL_lines'[NPL line]) in {"Prihodi od prodaje robe","Prihodi od prodaje proizvoda i usluga","Prihodi od aktiviranja učinaka i robe","Promena vrednosti zaliha učinaka", "Prihodi od premija, subvencija, dotacija, donacija i sl.", "Drugi poslovni prihodi", "Poslovni prihodi","Bruto dobit", "EBIT", "EBITDA", "Finansijski prihodi", "Ostali prihodi", "EBT", "EBTDA", "Neto dobit"},
+			
+			 SWITCH(TRUE()
+			, delta >= 0, UNICHAR(9989)
+			, delta > -1, UNICHAR(10071)
+			, delta <= -1, UNICHAR(8740)
+			),
+			 SWITCH(TRUE()
+			, delta >= 0, UNICHAR(10071)
+			, delta > -1, UNICHAR(9989)
+			, delta <= -1, UNICHAR(8740))
+			
+			)
+			  )
+			```
+		displayFolder: 3. Ostali measures DT
+		lineageTag: ff587086-0099-4089-9b3a-435419729f5b
+
+	measure 'm.EBITDA kumulativ dt' = ```
+			CALCULATE(
+			    [m.EBITDA dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: ca6f9694-27d1-4b7a-9c49-82762b98971f
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od prodaje robe kumulativ dt' = ```
+			CALCULATE(
+			    [m.Prihodi od prodaje robe dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 43fece63-65df-4289-ac27-69a3f256a9bb
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od prodaje proizvoda i usluga kumulativ dt' = ```
+			CALCULATE(
+			    [m.Prihodi od prodaje proizvoda i usluga dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: ec8c483a-1033-4c40-a3e5-17844c5b9eb9
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od aktiviranja ucinka i robe kumulativ dt' = ```
+			CALCULATE(
+			    [m.Prihodi od aktiviranja učinaka i robe dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 867c7511-e5cc-444d-920e-9b4b228e57af
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.promena vrednosti zaliha ucinaka kumulativ dt' = ```
+			CALCULATE(
+			    [m.Promena vrednosti zaliha učinaka dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: fe2ff745-0071-4991-94e7-52d66d858e05
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od premija, subvencija, dotacija, donacija i sl. kumulativ dt' = ```
+			CALCULATE(
+			    [m.Prihodi od premija, subvencija, dotacija, donacija i sl. dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 9355df3c-e3f3-4a35-94de-2020146526b9
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.drugi poslovni prihodi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Drugi poslovni prihodi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: b6269096-55be-41d4-a18e-a505c3be8079
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.poslovni prihodi total kumulativ dt' = ```
+			CALCULATE(
+			    [m.Poslovni prihodi total dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 080f8dd2-09e2-4dcf-855d-c533491bf01d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.nabavna vrednost prodate robe kumulativ dt' = ```
+			CALCULATE(
+			    [m.Nabavna vrednost prodate robe dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: b5d39d1d-d00e-4298-bba1-3ef40dd6de87
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi materijala i energije kumulativ dt' = ```
+			CALCULATE(
+			    [m.Troskovi materijala i energije dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 4f5def5c-0c29-4f8a-a76a-599fbb29e6b2
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.bruto dobit kumulativ dt' = ```
+			CALCULATE(
+			    [m.Bruto dobit dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 8be5cd2a-5eb2-4499-b6a9-67c86a5e8679
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi zaposlenih kumulativ dt' = ```
+			CALCULATE(
+			    [m.Troskovi zaposlenih dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: c94aebf9-8764-474e-88b9-8e6e4c8c2fac
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi proizvodnih usluga kumulativ dt' = ```
+			CALCULATE(
+			    [m.Troskovi proizvodnih usluga dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: a8c9eb06-2439-4457-90a2-82e0925eb470
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi amortizacije i rezervisanja kumulativ dt' = ```
+			CALCULATE(
+			    [m.Troskovi amortizacije i rezervisanja dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 0c40be82-cc6f-4271-a36b-14b9a7ed2f8b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.nematerijalni troskovi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Nematerijalni troskovi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 25cdd57b-daa2-42ae-8a40-52bc1c4f0b71
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.poslovni rashodi total kumulativ dt' = ```
+			CALCULATE(
+			    [m.Poslovni rashodi total dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: b8ccdd1e-73b7-4367-8c45-2a7c532ce618
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.EBIT kumulativ dt' = ```
+			CALCULATE(
+			    [m.EBIT dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: fbfe8fb5-daac-4da2-a8f3-8d795b04c6da
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.finansijski prihodi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Finansijski prihodi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 188f976c-8216-40c5-b815-0444b32e9f42
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.finansijski rashodi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Finansijski rashodi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: bd02461d-613d-4086-8d49-84fb31802cb8
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ostali prihodi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Ostali prihodi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: bf479c10-3886-483d-9896-f5198d222435
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ostali rashodi kumulativ dt' = ```
+			CALCULATE(
+			    [m.Ostali rashodi dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 0447632e-0ddd-477c-8a85-ccc1f616bef2
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ebt kumulativ dt' = ```
+			CALCULATE(
+			    [m.EBT dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: ff61c213-daae-49d8-99d2-13ae34bd8407
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.neto dobit kumulativ dt' = ```
+			CALCULATE(
+			    [m.Neto dobit dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DT
+		lineageTag: 9717b980-19a7-4113-9fcc-a4150412be8b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od prodaje robe dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od prodaje robe kumulativ dt], [m.Prihodi od prodaje robe dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 180aaf37-84fe-4aec-b1fb-5b5b1ccbd5c6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od prodaje proizvoda i usluga dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od prodaje proizvoda i usluga kumulativ dt], [m.Prihodi od prodaje proizvoda i usluga dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 0468605d-6ef7-45e0-8301-263f1ea5ccb5
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od aktiviranja i učinaka dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od aktiviranja ucinka i robe kumulativ dt], [m.Prihodi od aktiviranja učinaka i robe dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: da233d92-b259-4c27-b32e-1fdd28fb254f
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Promena vrednosti zaliha učinaka dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.promena vrednosti zaliha ucinaka kumulativ dt], [m.Promena vrednosti zaliha učinaka dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: f9569a55-f5f2-44ab-805a-1014f1ea34f4
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od premija, subvencija, dotacija, donacija i sl. dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od premija, subvencija, dotacija, donacija i sl. kumulativ dt], [m.Prihodi od premija, subvencija, dotacija, donacija i sl. dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: b8cf6f6e-8f74-42b2-8d0b-08685b988976
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Drugi poslovni prihodi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.drugi poslovni prihodi kumulativ dt], [m.Drugi poslovni prihodi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 2a666d7d-8bb0-4293-b5cc-38f56ac69104
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Poslovni prihodi total dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.poslovni prihodi total kumulativ dt], [m.Poslovni prihodi total dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 0399e8e2-cee7-4811-ab2f-fd51eaa1ea45
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Nabavna vrednost prodate robe dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.nabavna vrednost prodate robe kumulativ dt], [m.Nabavna vrednost prodate robe dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: b4fc9f27-bc47-4f9f-ba77-818d8a5ee97a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi materijala i energije dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi materijala i energije kumulativ dt], [m.Troskovi materijala i energije dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 67815e96-7644-489b-b950-c46806dfd5bb
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Bruto dobit dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.bruto dobit kumulativ dt], [m.Bruto dobit dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 54de8686-48c1-414b-a6b4-d121e9ba10b1
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi zaposlenih dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi zaposlenih kumulativ dt], [m.Troskovi zaposlenih dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: ea9be644-a4d5-4128-91f2-9f3f9a0f21e1
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi proizvodnih usluga dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi proizvodnih usluga kumulativ dt], [m.Troskovi proizvodnih usluga dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 3a85a42a-c330-4771-9b11-d793ca046055
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi amortizacije i rezervisanja dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi amortizacije i rezervisanja kumulativ dt], [m.Troskovi amortizacije i rezervisanja dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 09a60e16-faac-44d4-bc68-01204357f7e7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Nematerijalni troskovi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.nematerijalni troskovi kumulativ dt], [m.Nematerijalni troskovi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 308dbb54-0829-4539-a4f6-d00b5bf68267
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Poslovni rashodi total dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.poslovni rashodi total kumulativ dt], [m.Poslovni rashodi total dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 7634e22a-a49d-49cd-8ec5-182c373686c0
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBITDA dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.EBITDA kumulativ dt], [m.EBITDA dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 19d29817-f5cb-4262-bcf5-8a91726a316e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBIT dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.EBIT kumulativ dt], [m.EBIT dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 32b3a8a2-8e8c-44e9-8245-273dd1cdfd45
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Finansijski prihodi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.finansijski prihodi kumulativ dt], [m.Finansijski prihodi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: cc22be63-fe60-4774-8e53-5d8686f85c4f
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Finansijski rashodi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.finansijski rashodi kumulativ dt], [m.Finansijski rashodi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: fcd9644d-53dc-42c8-98b0-63e619f1d42f
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostali rashodi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.ostali rashodi kumulativ dt], [m.Ostali rashodi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 7caec26c-bc98-4596-98d1-d8a0fc19be25
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostali prihodi dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.ostali prihodi kumulativ dt], [m.Ostali prihodi dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 80f7c8a5-06d7-4013-82bc-1b981cf424b1
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBT dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.ebt kumulativ dt], [m.EBT dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 6d16361f-da83-410d-bfa9-883b73856914
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Neto dobit dt' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.neto dobit kumulativ dt], [m.Neto dobit dt])
+			
+			```
+		displayFolder: 5. DM DT
+		lineageTag: 9c103e00-93ec-42fc-a5b0-1b9705ad0389
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM value PL dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL kumulativ dt], [Value PL dt])
+		displayFolder: 5. DM DT
+		lineageTag: d28eca18-760d-428f-9731-7797f5ec02b7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL LY dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL LY kumulativ dt], [Value PL LY dt])
+		displayFolder: 5. DM DT
+		lineageTag: 46a921aa-9e16-42d1-83af-1d14d1ae452b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL -3Y dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL -3Y kumulativ dt], [Value PL -3Y dt])
+		displayFolder: 5. DM DT
+		lineageTag: c364a138-fb2a-4e6c-88e4-536fa82cb393
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL -2Y dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL -2Y kumulativ dt], [Value PL -2Y dt])
+		displayFolder: 5. DM DT
+		lineageTag: 3241b557-6689-41c0-84f5-5d7507c2f5df
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Prihodi od prodaje robe' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "60"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: e9c23afb-baca-4f3b-8858-b4584a124838
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od prodaje proizvoda i usluga' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "61"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: eb7f849b-4b86-495e-9a6f-e019aa593f96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od aktiviranja učinaka i robe' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "62"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: c8e3608d-b01c-43e9-bac8-ac8f4660323a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Promena vrednosti zaliha učinaka' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "63"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: 460c7783-3c0c-45da-bd28-367802104134
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Prihodi od premija, subvencija, dotacija, donacija i sl.' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "64"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: b9cd1946-ad01-42b4-9d58-5b95c0feea6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Drugi poslovni prihodi' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "65"))
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: 5588ab23-6dae-4aed-8af2-b58e456cccbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Poslovni prihodi total' = [m.Prihodi od prodaje robe]+[m.Prihodi od prodaje proizvoda i usluga]+[m.Prihodi od aktiviranja učinaka i robe]+[m.Promena vrednosti zaliha učinaka]+[m.Prihodi od premija, subvencija, dotacija, donacija i sl.]+[m.Drugi poslovni prihodi]
+		displayFolder: 1. Poslovni prihodi DS
+		lineageTag: 2ea1163b-4ca0-416a-8c5d-fd761f95cedd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Nabavna vrednost prodate robe' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "50"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 32299c01-8257-4a52-bdb7-ec7f9100983e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi materijala i energije' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "51"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 1ed9df92-c7ad-45e2-b76e-075e5395a610
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi zaposlenih' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "52"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 1b7b022f-2873-4525-b5e9-9aff1fff3a8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi proizvodnih usluga' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "53"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: fe2019f8-81c8-4e45-93fe-ff25f44131a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Troskovi amortizacije i rezervisanja' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "54"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 2f49fa0c-6f49-4458-9f51-8a115a33bbe6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Nematerijalni troskovi' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "55"))
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 87ee6d25-a7e0-40b3-987b-4a861cf19c6d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Poslovni rashodi total' = [m.Nabavna vrednost prodate robe]+[m.Troskovi materijala i energije]+[m.Troskovi zaposlenih]+[m.Troskovi proizvodnih usluga]+[m.Troskovi amortizacije i rezervisanja]+[m.Nematerijalni troskovi]
+		displayFolder: 2. Poslovni rashodi DS
+		lineageTag: 07719a23-6eb5-4d58-ab55-caddfc72213b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Bruto dobit' = [m.Poslovni prihodi total]-[m.Nabavna vrednost prodate robe]-[m.Troskovi materijala i energije]
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 50893d0c-2fca-4146-9ab4-afbb1719efcf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBITDA' = [m.Poslovni prihodi total]-[m.Poslovni rashodi total]+[m.Troskovi amortizacije i rezervisanja]
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 2f7ef0f9-eda0-46df-b549-e13db88696f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBIT' = [m.Poslovni prihodi total]-[m.Poslovni rashodi total]
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 6a8c41a6-17c9-4a70-8597-36cb2b14dfed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Finansijski prihodi' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "66"))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: b9c98a98-5c8d-46f0-b6fd-cd7c6e608f80
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Finansijski rashodi' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "56"))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 9eafd4bc-c7a2-4a14-8155-3daa2396aa17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostali prihodi' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"67", "68", "69"} && 'a. finansijski ds'[Grupa konta 3] <> "699"))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 5794f92d-3c4e-4c08-b904-1c2eef7d7895
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostali rashodi' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"57", "58", "59"} && 'a. finansijski ds'[Grupa konta 3] <> "599"))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 1959a8d1-8ce1-4ddb-a779-9bce887590df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBT' = [m.EBIT]+[m.Finansijski prihodi]-[m.Finansijski rashodi]+[m.Ostali prihodi]-[m.Ostali rashodi]
+		displayFolder: 3. Ostali measures DS
+		lineageTag: afc51531-6d78-490f-bd96-f511d7d28e4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Neto dobit' = [m.EBT]*0.85
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 8462fa9f-c957-44b0-8720-ad0cd4abc0bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value PL' = ```
+			SWITCH(
+			        SELECTEDVALUE('b_NPL_lines'[NPL line]),
+			        "Prihodi od prodaje robe", [m.Prihodi od prodaje robe],
+			        "Prihodi od prodaje proizvoda i usluga", [m.Prihodi od prodaje proizvoda i usluga],
+			        "Prihodi od aktiviranja učinaka i robe", [m.Prihodi od aktiviranja učinaka i robe],
+			        "Promena vrednosti zaliha učinaka", [m.Promena vrednosti zaliha učinaka],
+			        "Prihodi od premija, subvencija, dotacija, donacija i sl.", [m.Prihodi od premija, subvencija, dotacija, donacija i sl.],
+			        "Drugi poslovni prihodi", [m.Drugi poslovni prihodi],
+			        "Poslovni prihodi", [m.Poslovni prihodi total], 
+			        "Nabavna vrednost prodate robe", [m.Nabavna vrednost prodate robe], 
+			        "Troskovi materijala i energije", [m.Troskovi materijala i energije],
+			        "Bruto dobit", [m.Bruto dobit],
+			        "Troskovi zaposlenih", [m.Troskovi zaposlenih],
+			        "Troskovi proizvodnih usluga", [m.Troskovi proizvodnih usluga],
+			        "Troškovi amortizacije i rezervisanja", [m.Troskovi amortizacije i rezervisanja],
+			        "Nematerijalni troškovi", [m.Nematerijalni troskovi],
+			        "Poslovni rashodi", [m.Poslovni rashodi total],
+			        "EBITDA", [m.EBITDA],
+			        "EBIT", [m.EBIT],
+			        "Finansijski prihodi", [m.Finansijski prihodi],
+			        "Finansijski rashodi", [m.Finansijski rashodi],
+			        "Ostali prihodi", [m.Ostali prihodi],
+			        "Ostali rashodi", [m.Ostali rashodi],
+			        "EBT", [m.EBT],
+			        "Neto dobit", [m.Neto dobit])
+			```
+		displayFolder: 3. Ostali measures DS
+		lineageTag: d86037b5-8b1b-434c-9de9-42c9d9aa2184
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL LY' = CALCULATE([Value PL],DATEADD('b_Calendar'[Date],-1,YEAR))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 2b66eed0-04a9-4f29-9fbc-121aa42973f3
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value PL -2Y' = CALCULATE([Value PL],DATEADD('b_Calendar'[Date],-2,YEAR))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: e1c19b10-374a-415c-9083-4837f9544363
+
+		formatStringDefinition = " "
+
+	measure 'Value PL -3Y' = CALCULATE([Value PL],DATEADD('b_Calendar'[Date],-3,YEAR))
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 84f0818a-5ff0-40dd-9ccd-2837a1524f8e
+
+		formatStringDefinition = " "
+
+	measure 'Value PL -2Y kumulativ' = ```
+			
+			
+			CALCULATE(
+			    [Value PL -2Y],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DS
+		lineageTag: ce75203e-bede-4355-90cc-b070d345d449
+
+		formatStringDefinition = " "
+
+	measure 'Value PL -3Y kumulativ' = ```
+			
+			
+			CALCULATE(
+			    [Value PL -3Y],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DS
+		lineageTag: cb7a2104-98a7-49ad-b97b-fa9e0cf40dcd
+
+		formatStringDefinition = " "
+
+	measure 'Value PL kumulativ' = ```
+			
+			
+			CALCULATE(
+			    [Value PL],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 08def99d-85ae-470d-81d3-66bbf0415013
+
+		formatStringDefinition = " "
+
+	measure 'Value PL LY kumulativ' = ```
+			
+			
+			CALCULATE(
+			    [Value PL LY],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Ostali measures DS
+		lineageTag: a46f65a7-0ece-4f6f-adf8-8e576b6a9d5c
+
+		formatStringDefinition = " "
+
+	measure 'Delta value PL' = [Value PL]-[Value PL LY]
+		displayFolder: 3. Ostali measures DS
+		lineageTag: 5eae8456-75b6-45db-bb24-fe8838eb9554
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'delta perc value PL' = if([Value PL LY]<>0, ([Value PL]/[Value PL LY])-1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Ostali measures DS
+		lineageTag: a29813ff-6b51-4ad7-9eda-a3280a73e462
+
+	measure 'Indikator bilans uspeha' =
+			if( SELECTEDVALUE('b_NPL_lines'[NPL line]) in {"Prihodi od prodaje robe","Prihodi od prodaje proizvoda i usluga","Prihodi od aktiviranja učinaka i robe","Promena vrednosti zaliha učinaka", "Prihodi od premija, subvencija, dotacija, donacija i sl.", "Drugi poslovni prihodi", "Poslovni prihodi","Bruto dobit", "EBIT", "EBITDA", "Finansijski prihodi", "Ostali prihodi", "EBT", "EBTDA", "Neto dobit"},
+			 SWITCH(TRUE()
+			, [delta perc value PL] >= 0, UNICHAR(9989)
+			, [delta perc value PL] > -1, UNICHAR(10071)
+			, [delta perc value PL] <= -1, UNICHAR(8740)
+			),
+			 SWITCH(TRUE()
+			, [delta perc value PL] >= 0, UNICHAR(10071)
+			, [delta perc value PL] > -1, UNICHAR(9989)
+			, [delta perc value PL] <= -1, UNICHAR(8740))
+			
+			)
+		displayFolder: 3. Ostali measures DS
+		lineageTag: bd51246a-5738-4446-9b4b-715fef27edea
+
+	measure 'm.EBITDA kumulativ' = ```
+			CALCULATE(
+			    [m.EBITDA],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: d6bb217a-5f90-428b-955e-71fdd4210dd4
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od prodaje robe kumulativ' = ```
+			CALCULATE(
+			    [m.Prihodi od prodaje robe],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 9f75ad45-bb0d-4d19-8c5c-2a2af1be73ab
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od prodaje proizvoda i usluga kumulativ' = ```
+			CALCULATE(
+			    [m.Prihodi od prodaje proizvoda i usluga],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 5c1995b1-c0a2-4cbb-8cd6-5ea0d4394c7b
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od aktiviranja ucinka i robe kumulativ' = ```
+			CALCULATE(
+			    [m.Prihodi od aktiviranja učinaka i robe],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 9a5d7540-8a34-4ca6-acbc-af104ed3676e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.promena vrednosti zaliha ucinaka kumulativ' = ```
+			CALCULATE(
+			    [m.Promena vrednosti zaliha učinaka],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 937c2321-d80e-49a7-b7a4-e21e65577480
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.prihodi od premija, subvencija, dotacija, donacija i sl. kumulativ' = ```
+			CALCULATE(
+			    [m.Prihodi od premija, subvencija, dotacija, donacija i sl.],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: f3a8a51a-7f10-441c-94f0-491ba3b92d34
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.drugi poslovni prihodi kumulativ' = ```
+			CALCULATE(
+			    [m.Drugi poslovni prihodi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 33f678df-98b8-49e2-97c4-335226ba613f
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.poslovni prihodi total kumulativ' = ```
+			CALCULATE(
+			    [m.Poslovni prihodi total],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 41aafefc-838b-449f-9c96-9a2c90ae2655
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.nabavna vrednost prodate robe kumulativ' = ```
+			CALCULATE(
+			    [m.Nabavna vrednost prodate robe],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 7d3f13c4-eb89-4cbc-8ff1-df5f9428aac8
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi materijala i energije kumulativ' = ```
+			CALCULATE(
+			    [m.Troskovi materijala i energije],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 5d65492a-9805-40b1-95b4-b3fc3d7bb4c6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.bruto dobit kumulativ' = ```
+			CALCULATE(
+			    [m.Bruto dobit],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 9b2465b1-6636-4f82-aa07-75f35e7632ed
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi zaposlenih kumulativ' = ```
+			CALCULATE(
+			    [m.Troskovi zaposlenih],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: d8d01d85-2fc1-430a-9009-60040be5708c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi proizvodnih usluga kumulativ' = ```
+			CALCULATE(
+			    [m.Troskovi proizvodnih usluga],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 08a20ba0-4178-41bb-aba3-7782d6b1b295
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.troskovi amortizacije i rezervisanja kumulativ' = ```
+			CALCULATE(
+			    [m.Troskovi amortizacije i rezervisanja],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 8e4d7385-d4b8-47c0-b230-07a5a9149e96
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.nematerijalni troskovi kumulativ' = ```
+			CALCULATE(
+			    [m.Nematerijalni troskovi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: a10da6c7-f19b-42cd-9fd1-33e133048c68
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.poslovni rashodi total kumulativ' = ```
+			CALCULATE(
+			    [m.Poslovni rashodi total],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 9fae5144-e19f-4936-9854-55be3d9189b5
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.EBIT kumulativ' = ```
+			CALCULATE(
+			    [m.EBIT],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 66165641-ba75-4397-b927-42ee5bb19613
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.finansijski prihodi kumulativ' = ```
+			CALCULATE(
+			    [m.Finansijski prihodi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: bea11741-217f-4e73-9b7c-1ba62f21478c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.finansijski rashodi kumulativ' = ```
+			CALCULATE(
+			    [m.Finansijski rashodi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 5de1eb2f-dc53-46b8-a691-936d3fad5380
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ostali prihodi kumulativ' = ```
+			CALCULATE(
+			    [m.Ostali prihodi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 788de463-0e5a-4c9b-9ccd-5f755a7bd489
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ostali rashodi kumulativ' = ```
+			CALCULATE(
+			    [m.Ostali rashodi],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 204ad237-d061-473f-b1ef-b25ad7a3c92e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.ebt kumulativ' = ```
+			CALCULATE(
+			    [m.EBT],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: e6e30048-a1a3-459f-aa53-d4df041babe2
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.neto dobit kumulativ' = ```
+			CALCULATE(
+			    [m.Neto dobit],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. Kumulativ DS
+		lineageTag: 949151a7-6971-44e0-8fa3-7abc3f47ed26
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od prodaje robe' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od prodaje robe kumulativ], [m.Prihodi od prodaje robe])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 451c5bc4-ea13-44d9-9472-b20d4cac15bf
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od prodaje proizvoda i usluga' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od prodaje proizvoda i usluga kumulativ], [m.prihodi od prodaje proizvoda i usluga])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 2ccd8229-d677-4428-86aa-bd9c94ab9cbd
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od aktiviranja i učinaka' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od aktiviranja ucinka i robe kumulativ], [m.Prihodi od aktiviranja učinaka i robe])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: bdcfdadb-063f-484b-a4e7-7e16e80fa057
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Promena vrednosti zaliha učinaka' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.promena vrednosti zaliha ucinaka kumulativ], [m.Promena vrednosti zaliha učinaka])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 49b1ba87-684c-4b43-b35a-939b0913a7a6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Prihodi od premija, subvencija, dotacija, donacija i sl.' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.prihodi od premija, subvencija, dotacija, donacija i sl. kumulativ], [m.Prihodi od premija, subvencija, dotacija, donacija i sl.])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: f47cde6a-9424-4a75-911e-8141fa1e9ce0
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Drugi poslovni prihodi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.drugi poslovni prihodi kumulativ], [m.Drugi poslovni prihodi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 26d2eeb0-f6f0-467a-b408-cf529a7b0eba
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Poslovni prihodi total' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.poslovni prihodi total kumulativ], [m.Poslovni prihodi total])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: a10bea51-7fd6-4b74-914e-98253dc20330
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Nabavna vrednost prodate robe' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.nabavna vrednost prodate robe kumulativ], [m.Nabavna vrednost prodate robe])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: b4b85a34-b404-4481-8d93-be36762afd46
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi materijala i energije' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi materijala i energije kumulativ], [m.Troskovi materijala i energije])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 23c2af6d-8e1b-426b-addb-670258006a59
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Bruto dobit' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.bruto dobit kumulativ], [m.Bruto dobit])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: a343cdbd-80b7-411a-9cba-dc681d28f6f3
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi zaposlenih' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi zaposlenih kumulativ], [m.Troskovi zaposlenih])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 479f91fe-deff-4497-abba-b1b88956dd64
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi proizvodnih usluga' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi proizvodnih usluga kumulativ], [m.Troskovi proizvodnih usluga])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 1deaf697-85af-4e17-9d12-5cce029043f7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Troskovi amortizacije i rezervisanja' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.troskovi amortizacije i rezervisanja kumulativ], [m.Troskovi amortizacije i rezervisanja])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 77bd4019-d9b5-4613-9210-8334f2713962
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Nematerijalni troskovi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.nematerijalni troskovi kumulativ], [m.Nematerijalni troskovi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 0683bd85-7914-4415-ab3d-4d91c5969573
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Poslovni rashodi total' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.poslovni rashodi total kumulativ], [m.Poslovni rashodi total])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 88f2209b-76a3-41de-841b-0f33455ae2af
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBITDA' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.EBITDA kumulativ], [m.EBITDA])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: dcc7ea51-57be-4cff-bb78-7582e2832e48
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBIT' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.EBIT kumulativ], [m.EBIT])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 521844fe-cfb9-4c22-acb5-45dec55ffdb5
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Finansijski prihodi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.finansijski prihodi kumulativ], [m.Finansijski prihodi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: c77a8671-c2ce-4a3c-843a-b8350ed2f310
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Finansijski rashodi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.finansijski rashodi kumulativ], [m.Finansijski rashodi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: d526355d-ada1-460a-8776-58356a63e0ec
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostali rashodi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.ostali rashodi kumulativ], [m.Ostali rashodi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 8e4e479f-a47c-4dcd-94f5-f5253b837af3
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostali prihodi' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.ostali prihodi kumulativ], [m.Ostali prihodi])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: c5278d2e-96fb-4235-b253-8f23605dd930
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM EBT' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.EBT kumulativ], [m.EBT])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 02f98a17-e118-4dd3-b273-011d2b19f89e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Neto dobit' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.neto dobit kumulativ], [m.Neto dobit])
+			
+			```
+		displayFolder: 5. DM DS
+		lineageTag: 66f4bc7f-3c54-4cb2-b5ae-29d7d2277f87
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM value PL' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL kumulativ], [Value PL])
+		displayFolder: 5. DM DS
+		lineageTag: e196c84e-12f2-4c78-ab81-4c8c34757fe9
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL LY' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL LY kumulativ], [Value PL LY])
+		displayFolder: 5. DM DS
+		lineageTag: 2c12faeb-8a73-46fb-8580-13d33c87f5ba
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL -3Y' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL -3Y kumulativ], [Value PL -3Y])
+		displayFolder: 5. DM DS
+		lineageTag: 58eda93c-c7cf-47bb-953f-f73ce682a8c7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value PL -2Y' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value PL -2Y kumulativ], [Value PL -2Y])
+		displayFolder: 5. DM DS
+		lineageTag: 9d4e8834-d4f4-477c-ab6a-6df113dd0f63
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Poslovni prihodi kumulativ forecast' =
+			var max_date = max('b_Calendar'[Date])
+			var godina = YEAR(max_date)
+			var broj_dana1 = COUNTROWS(FILTER(ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina))
+			var broj_dana_godina = COUNTROWS(FILTER(ALL('b_Calendar'),'b_Calendar'[Year] = godina))
+			var vrednost =  CALCULATE(
+			    [m.Poslovni prihodi total dt],
+			    FILTER(
+			        ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina)
+			    ) / broj_dana1 * broj_dana_godina
+			return vrednost
+		lineageTag: 6ea55673-f88c-4bdf-8a78-a8498c6c38b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.EBITDA kumulativ forecast' =
+			var max_date = max('b_Calendar'[Date])
+			var godina = YEAR(max_date)
+			var broj_dana1 = COUNTROWS(FILTER(ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina))
+			var broj_dana_godina = COUNTROWS(FILTER(ALL('b_Calendar'),'b_Calendar'[Year] = godina))
+			var vrednost =  CALCULATE(
+			    [m.EBITDA dt],
+			    FILTER(
+			        ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina)
+			    ) / broj_dana1 * broj_dana_godina
+			return vrednost
+		lineageTag: fb940937-0729-43f3-aea4-21969c391d44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Neto dobitak kumulativ forecast' =
+			var max_date = max('b_Calendar'[Date])
+			var godina = YEAR(max_date)
+			var broj_dana1 = COUNTROWS(FILTER(ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina))
+			var broj_dana_godina = COUNTROWS(FILTER(ALL('b_Calendar'),'b_Calendar'[Year] = godina))
+			var vrednost =  CALCULATE(
+			    [m.Neto dobit dt],
+			    FILTER(
+			        ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina)
+			    ) / broj_dana1 * broj_dana_godina
+			return vrednost
+		lineageTag: d0517ae8-e059-438d-b606-47f12475adff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Poslovni dobitak EBIT kumulativ forecast' =
+			var max_date = max('b_Calendar'[Date])
+			var godina = YEAR(max_date)
+			var broj_dana1 = COUNTROWS(FILTER(ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina))
+			var broj_dana_godina = COUNTROWS(FILTER(ALL('b_Calendar'),'b_Calendar'[Year] = godina))
+			var vrednost =  CALCULATE(
+			    [m.EBIT dt],
+			    FILTER(
+			        ALL('b_Calendar'),
+			        'b_Calendar'[Date] <= max_date && 'b_Calendar'[Year] = godina)
+			    ) / broj_dana1 * broj_dana_godina
+			return vrednost
+		lineageTag: 51ae2306-39f4-4b28-a565-5f89390e805d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'NPL line'
+		dataType: string
+		lineageTag: bea5e42d-ffc5-4307-af6b-3199fd2971f4
+		summarizeBy: none
+		sourceColumn: NPL line
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a2185ea-c952-423d-9146-06a5950555d5
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Highligh
+		dataType: int64
+		formatString: 0
+		lineageTag: 72bac662-cc30-40df-8773-f52e3516eb8b
+		summarizeBy: sum
+		sourceColumn: Highligh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_NPL_lines = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bVLLbsIwEPwVK2dUEfNqj0VQqRfaAzfEwWks2DxsZDs+5B/6Ef2X9r+6G8B2C4coq92Z3clMdrvs3cBRl8B0yU5Gl6KSzOhCZqMsx2ec7Ud3MfiG3mPNgHW26Q4C0fweQ9QOPBihKsG6709QoibS5cgkoehWKsG8kaXS1gHrRQPHSELk9L4k2UIlRsx2hZfqY6hL7cS1UkOFN23zgAtmYcnKdAdgJ20b7RUW5504nsc7t8PF4A0NN6IQPpF8dscFBx/Dmq3RttYeWItjg2oa0iOVNAeoCPoUoEvTOY2qC3B0aDyY9GdHL0iyVHAkQH575BoOImI4OU+BP18DUrTaOOjJIEmhyF4aD5bCIkpMZyODcjTDXRcQaHprlhH2YlY+G/4Lmq6Xr9vVM/Xm4ZuoR51F6Lxg1spCZevU8zxamQKSO9HAN+vwx0nIfPx/Fnk82rdekhTOg5SNTILgk3N//ws=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"NPL line" = _t, Sort = _t, Highligh = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"NPL line", type text}, {"Sort", Int64.Type}, {"Highligh", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

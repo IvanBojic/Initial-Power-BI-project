@@ -1,0 +1,78 @@
+table 'b_BU MS'
+	lineageTag: 01a04105-e397-4011-93b6-e9c4f1b0c6f2
+
+	measure 'm.prihodi' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Klasa_konta] = "6"))
+		lineageTag: 9517e08c-d7d9-443d-a3f9-f418a2d44c98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.rashodi' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Klasa_konta] = "5"))
+		lineageTag: bcd023a1-df17-4a4d-9254-462044d62f7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MS Value PL' =
+			SWITCH(
+			        SELECTEDVALUE('b_BU MS'[BU MS]),
+			        "Rashodi", [m.rashodi],
+			        "Prihodi", [m.prihodi],
+			        "Rezultat", [m.prihodi]-[m.rashodi]
+			        )
+		lineageTag: 2b74152a-10f3-4ae2-8604-3bb5abb3c3bd
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'MS value PL kumulativ' = ```
+			CALCULATE(
+			    [MS Value PL],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		lineageTag: 3d7a27b1-bf85-488a-a160-42973fec24bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DM MS value PL' = ```
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [MS value PL kumulativ], [MS Value PL])
+			
+			```
+		lineageTag: 3ab32811-75bf-46a0-9292-25d8d89b90a8
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	column 'BU MS'
+		dataType: string
+		lineageTag: ed228213-9793-4d46-a9ab-ec397c227096
+		summarizeBy: none
+		sourceColumn: BU MS
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: e40ca29d-b8fb-4d61-b971-037e38e61b7d
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'b_BU MS' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCkoszshPyVTSUTJUitWJVgooyoTyjcD8oNSq0pySxBKggLFSbCwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"BU MS" = _t, Sort = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"BU MS", type text}, {"Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

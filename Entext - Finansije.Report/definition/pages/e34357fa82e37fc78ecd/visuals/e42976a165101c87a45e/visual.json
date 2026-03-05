@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "e42976a165101c87a45e",
+  "position": {
+    "x": 38.888888888888886,
+    "y": 155.55555555555554,
+    "z": 0,
+    "height": 495.55555555555554,
+    "width": 298.88888888888886
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "Konto"
+                }
+              },
+              "queryRef": "a Potrazivanja.Konto",
+              "nativeQueryRef": "Konto"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a_Potrazivanja"
+                        }
+                      },
+                      "Property": "Konto"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(a Potrazivanja.Konto)",
+              "nativeQueryRef": "Count of Konto"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

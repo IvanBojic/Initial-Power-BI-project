@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "39483c3025f737a109f4",
+  "displayName": "Cash Flow test",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter3cb4e61d4534d972fd97",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "a_Glavna_knjiga"
+              }
+            },
+            "Property": "07. Opis vrste naloga"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": " ",
+              "Entity": "a_Glavna_knjiga",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": " "
+                              }
+                            },
+                            "Property": "07. Opis vrste naloga"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Zaključak godine'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "273L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "af2709f5d9e6112589e6",
+      "target": "e1a8af4725eec4f7ce8d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1084aba9638c736664d5",
+      "target": "37f2917ec1b10ebc8d85",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af2709f5d9e6112589e6",
+      "target": "0edc8110caa829a3dcae",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809daaa934a2cee06910",
+      "target": "e1a8af4725eec4f7ce8d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809daaa934a2cee06910",
+      "target": "0edc8110caa829a3dcae",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809daaa934a2cee06910",
+      "target": "37f2917ec1b10ebc8d85",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1084aba9638c736664d5",
+      "target": "c203a632dab84f4b65ac",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1084aba9638c736664d5",
+      "target": "c39051ac85ba5887ed82",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af2709f5d9e6112589e6",
+      "target": "c203a632dab84f4b65ac",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af2709f5d9e6112589e6",
+      "target": "c39051ac85ba5887ed82",
+      "type": "NoFilter"
+    }
+  ]
+}

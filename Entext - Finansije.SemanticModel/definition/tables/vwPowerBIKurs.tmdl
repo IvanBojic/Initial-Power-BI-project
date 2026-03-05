@@ -1,0 +1,55 @@
+table vwPowerBIKurs
+	lineageTag: 6ac4bec6-5ecb-4411-baa7-6bb3b58c9368
+
+	column datum
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 52ef0eb0-fe87-4a6b-a43c-a2fae00eb877
+		summarizeBy: none
+		sourceColumn: datum
+
+		variation Variation
+			isDefault
+			relationship: b1c51d55-4367-4f3d-8bda-fc763d6e903c
+			defaultHierarchy: LocalDateTable_6f3909d7-589d-41cb-8e3c-54f508197e44.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cValuta
+		dataType: string
+		lineageTag: 8c216d5c-2fc8-4899-8392-95fcc456c23e
+		summarizeBy: none
+		sourceColumn: cValuta
+
+		annotation SummarizationSetBy = Automatic
+
+	column srednji
+		dataType: double
+		lineageTag: daf40cd4-36b6-4c63-9c81-af40413c1fb0
+		summarizeBy: sum
+		sourceColumn: srednji
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vwPowerBIKurs = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"fb888aeb-6c69-42f4-b1d1-1c9d16615f7f" = Workspaces{[workspaceId="fb888aeb-6c69-42f4-b1d1-1c9d16615f7f"]}[Data],
+				    #"4e23c9e2-a4ab-4268-a8c6-2d4552b8fe4e" = #"fb888aeb-6c69-42f4-b1d1-1c9d16615f7f"{[dataflowId="4e23c9e2-a4ab-4268-a8c6-2d4552b8fe4e"]}[Data],
+				    Kurs_ = #"4e23c9e2-a4ab-4268-a8c6-2d4552b8fe4e"{[entity="Kurs",version=""]}[Data],
+				    #"Sorted Rows" = Table.Sort(Kurs_,{{"datum", Order.Ascending}}),
+				    #"Rounded Off" = Table.TransformColumns(#"Sorted Rows",{{"srednji", each Number.Round(_, 2), type number}})
+				in
+				    #"Rounded Off"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

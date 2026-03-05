@@ -1,0 +1,45 @@
+expression TextToDate = ```
+		let
+		    // Define the custom function
+		    DateFromText = (inputText as nullable text) as nullable date =>
+		    let
+		        // Check if inputText is null
+		        dateValue = if inputText = null then 
+		                        null 
+		                    else 
+		                        let
+		                            // Split the input text by "."
+		                            parts = Text.Split(inputText, "."),
+		                            // Extract day, month, and year as integers
+		                            day = Number.FromText(parts{0}),
+		                            month = Number.FromText(parts{1}),
+		                            year = Number.FromText(parts{2}),
+		                            // Combine the parts into a date
+		                            dateResult = #date(year, month, day)
+		                        in
+		                            dateResult
+		    in
+		        dateValue
+		in
+		    DateFromText
+		```
+	lineageTag: cdc5b1c3-0619-4d36-8272-fc04a8883aa0
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression Query1 =
+		let
+		    Source = Sql.Databases("109.245.110.133,41433"),
+		    GENESEC = Source{[Name="SF_BI"]}[Data],
+		    dbo_bi_v_AcctTrans = GENESEC{[Schema="dbo",Item="bi_v_AcctTrans"]}[Data],
+		    #"Removed Other Columns" = Table.SelectColumns(dbo_bi_v_AcctTrans,{"acKey", "adTimeIns", "adTimeChg"})
+		
+		    in #"Removed Other Columns"
+	lineageTag: 3dd5b512-2a73-4d00-9957-5a505eeff280
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

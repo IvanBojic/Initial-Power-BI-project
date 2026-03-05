@@ -1,0 +1,43 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({"RSD"}, 'b_Selected_currency'[Currency])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({"Sa dodatnom valutom"}, 'Dodatna_valuta'[Dodatna valuta])
+
+	VAR __DS0FilterTable3 = 
+		TREATAS({"None"}, 'Unite Choice'[Unit])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			ROLLUPADDISSUBTOTAL(
+				ROLLUPGROUP('b_Aged_Debtor_Groups'[Groups], 'b_Aged_Debtor_Groups'[Sort Order]), "IsGrandTotalRowTotal"
+			),
+			__DS0FilterTable,
+			__DS0FilterTable2,
+			__DS0FilterTable3,
+			"Receivables_Per_Group", 'b_Aged_Debtor_Groups'[Receivables Per Group],
+			"v_Receivables_Per_Group_FormatString", IGNORE('b_Aged_Debtor_Groups'[_Receivables Per Group FormatString]),
+			"Receivables_Per_Group_2", 'b_Aged_Debtor_Groups'[Receivables Per Group 2],
+			"v_Receivables_Per_Group_2_FormatString", IGNORE('b_Aged_Debtor_Groups'[_Receivables Per Group 2 FormatString])
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(
+			502,
+			__DS0Core,
+			[IsGrandTotalRowTotal],
+			0,
+			'b_Aged_Debtor_Groups'[Sort Order],
+			1,
+			'b_Aged_Debtor_Groups'[Groups],
+			1
+		)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[IsGrandTotalRowTotal] DESC,
+	'b_Aged_Debtor_Groups'[Sort Order],
+	'b_Aged_Debtor_Groups'[Groups]

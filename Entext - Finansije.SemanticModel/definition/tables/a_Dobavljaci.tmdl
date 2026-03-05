@@ -1,0 +1,751 @@
+table a_Dobavljaci
+	lineageTag: 538c3738-9ded-4982-bc36-f17ff11a2c78
+
+	measure 'm.saldo d' =
+			SWITCH(SELECTEDVALUE('b_Selected_currency'[Currency]),
+			"EUR", SUM('a_Dobavljaci'[Saldo col EUR]),
+			"RSD", SUM('a_Dobavljaci'[Saldo col]),
+			SUM('a_Dobavljaci'[Saldo col]))
+		lineageTag: 42e4ccf1-d6fd-4922-9b1c-901ee0a3d745
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Obaveze prema dobavljačima' = sum('a_Dobavljaci'[Saldo zatv])
+		lineageTag: d9a2bbf5-fc09-4bc9-9341-48510393d170
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'd.Due date' =
+			
+			CALCULATE(
+			    MIN('a_Dobavljaci'[Datum valute veznog]),
+			    ALLSELECTED('a_Dobavljaci'[Datum valute veznog])
+			)
+		formatString: General Date
+		lineageTag: 4ff526e2-001d-4fa9-8b79-cf1bba631ae7
+
+	measure 'd.Invoice date' =
+			
+			CALCULATE(
+			    MIN('a_Dobavljaci'[DatumKnjizenjaFN]),
+			    ALLSELECTED('a_Dobavljaci'[DatumKnjizenjaFN])
+			)
+		formatString: General Date
+		lineageTag: 91bd29a8-0a69-4197-979b-f9d3e94cd496
+
+	measure 'd.Days Ago' =
+			var max_date = max('b_Calendar'[Date])
+			return IF(AND([d.Invoice date] < max_date, [d.Due date] < max_date),
+			DATEDIFF(max_date,[d.Invoice date],DAY),
+			BLANK() )
+		formatString: 0
+		lineageTag: 263c51f9-3907-477c-9ff2-8adb4b9a0f52
+
+	measure 'd.Days Left' =
+			IF(AND([d.Invoice date] <= [ref_date], [d.Due date] >= [ref_date]),
+			if([d.Due date]=[ref_date],1,DATEDIFF([ref_date],[d.Due date],DAY)),
+			BLANK() )
+			 /* var max_date = max('b. Calendar'[Date])
+			RETURN IF( [d.Due date] >= max_date,
+			DATEDIFF(max_date,[d.Due date],DAY),
+			BLANK() ) */
+		formatString: 0
+		lineageTag: a45233aa-95ee-44aa-a8fb-5df4db5037e6
+
+	measure 'd.Receivables Per Group' = ```
+			/*
+			CALCULATE(sum(a_Dobavljaci[Saldo zatv]),
+			FILTER(a_Dobavljaci,
+			COUNTROWS(
+			    FILTER('b_Aged_Debtor_Groups',
+			    [0 Days Left 2] >= 'b_Aged_Debtor_Groups'[Min] && 
+			    [0 Days Left 2] <= 'b_Aged_Debtor_Groups'[Max]))>0))*-1*/
+			    VAR MinBoundary = MIN('b_Aged_Debtor_Groups'[Min])
+			VAR MaxBoundary = MAX('b_Aged_Debtor_Groups'[Max])
+			RETURN
+			CALCULATE(
+			    [m.saldo d],
+			    FILTER(
+			        'a_Dobavljaci',
+			      a_Dobavljaci[Dospelo/Nedospelo] = "Dospelo"
+			    ))
+			```
+		lineageTag: 8fe513db-e1e3-438d-b74e-12029f6626ff
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'd.Days Left 2' =
+			IF(AND([d.Invoice date] <= [ref_date], [d.Due date] <= [ref_date]),
+			DATEDIFF([d.Due date],[ref_date],DAY),
+			BLANK() )
+			/*var max_date = max('b. Calendar'[Date])
+			RETURN IF( [d.Due date] <= max_date,
+			if([d.Due date] = max_date,1,DATEDIFF([d.Due date],max_date,DAY)),
+			BLANK() ) */
+		formatString: 0
+		lineageTag: 59863c64-7b13-4a96-a425-85f0f7833c96
+
+	measure 'd.Receivables Per Group 2' = ```
+			
+			// CALCULATE(sum(a_Dobavljaci[Saldo zatv]),
+			// FILTER(a_Dobavljaci,
+			// COUNTROWS(
+			//     FILTER('b_Aged_Debtor_Groups',
+			//     [0 Days Left] >= 'b_Aged_Debtor_Groups'[Min] && 
+			//     [0 Days Left] <= 'b_Aged_Debtor_Groups'[Max]))>0))*-1
+			// VAR MinBoundary = MIN('b_Aged_Debtor_Groups'[Min])
+			// VAR MaxBoundary = MAX('b_Aged_Debtor_Groups'[Max])
+			// RETURN
+			CALCULATE(
+			    [m.saldo d],
+			    FILTER(
+			        'a_Dobavljaci',
+			a_Dobavljaci[Dospelo/Nedospelo] = "Nedospelo"
+			    )
+			)
+			// CALCULATE(
+			//     [m.saldo d],
+			//     FILTER(
+			//         'a_Dobavljaci',
+			//         [Dospelo/Nedospelo] = "Nedospelo"
+			//     )
+			// )
+			```
+		lineageTag: 9d97c7b2-1811-40eb-b475-4122df3658fa
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'd.Total receivables' = [d.Receivables Per Group]+[d.Receivables Per Group 2]
+		lineageTag: 29588e78-df6c-4eed-8d54-cea3e65d14d6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 1 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 1)
+		displayFolder: Dospelo - grupe
+		lineageTag: 7db7e885-8e51-475b-ad43-32225b68901a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 2 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 2)
+		displayFolder: Dospelo - grupe
+		lineageTag: e02c7663-465f-4b35-9344-a0add274d75d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 3 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 3)
+		displayFolder: Dospelo - grupe
+		lineageTag: 9e28598c-968d-4d19-b9dc-650db4acfa47
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 4 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 4)
+		displayFolder: Dospelo - grupe
+		lineageTag: 03d3934c-4842-4358-97aa-d2036b5c7de9
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 5 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 5)
+		displayFolder: Dospelo - grupe
+		lineageTag: 43fbc39e-f267-4e04-8484-2dc5fe3ba6db
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 6 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 6)
+		displayFolder: Dospelo - grupe
+		lineageTag: b35d6199-2c61-40fb-a187-468728eae6df
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 5' = [d.Receivables Per Group] - [Dospelo group 1 1]
+		displayFolder: Van valute struktura
+		lineageTag: ed18f463-9a49-4ee1-be5b-c9ac4db8d092
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 10' = [d.Receivables Per Group] - [Dospelo group 1 1] - [Dospelo group 2 1]
+		displayFolder: Van valute struktura
+		lineageTag: f90c6e8b-4390-4a53-ae8f-017f7c07d191
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 20' = [d.Receivables Per Group] - [Dospelo group 1 1] - [Dospelo group 2 1] - [Dospelo group 3 1]
+		displayFolder: Van valute struktura
+		lineageTag: 95b525ce-5706-4e38-9509-1e7f00a9670c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 30' = [d.Receivables Per Group] - [Dospelo group 1 1] - [Dospelo group 2 1] - [Dospelo group 3 1] - [Dospelo group 4 1]
+		displayFolder: Van valute struktura
+		lineageTag: b6c80a4a-610e-4de5-8166-fcb03778dfb7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 60' = [d.Receivables Per Group] - [Dospelo group 1 1] - [Dospelo group 2 1] - [Dospelo group 3 1] - [Dospelo group 4 1] - [Dospelo group 5 1]
+		displayFolder: Van valute struktura
+		lineageTag: 66990c36-f737-4fc2-9e1f-07dadaaf402a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Dospelo group 7 1' = CALCULATE([d.Receivables Per Group],'b_Aged_Debtor_Groups'[Sort Order] = 7)
+		lineageTag: aaa21f64-218f-4cef-b593-2b3c2e06951d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Vise od 90' = [d.Receivables Per Group] - [Dospelo group 1 1] - [Dospelo group 2 1] - [Dospelo group 3 1] - [Dospelo group 4 1] - [Dospelo group 5 1] - [Dospelo group 6 1]
+		lineageTag: ebe9aad2-7ac4-4285-aefb-4c3d25a53525
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Duguje novo' = if( a_Dobavljaci[IznDug]<0, 0, a_Dobavljaci[IznDug]) + if(a_Dobavljaci[IznPot]<0, -1*a_Dobavljaci[IznPot],0)
+		lineageTag: 91a21c37-0306-438f-9e42-476399be24da
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Potrazuje novo' = if( a_Dobavljaci[IznPot]<0,0, a_Dobavljaci[IznPot]) + if(a_Dobavljaci[IznDug]<0, -1*a_Dobavljaci[IznDug], 0)// if('a_Dobavljaci'[IznPot] <0, 0 , 'a_Dobavljaci'[IznPot]) + if('a_Dobavljaci'[IznDug]<0, -1*'a_Dobavljaci'[IznDug], 0)
+		lineageTag: 5354ef42-a704-44d1-925d-e433b0737edb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Signum = if('a_Dobavljaci'[Potrazuje novo]<0,0,1)
+		formatString: 0
+		lineageTag: 5b049afe-2c4c-413f-8efa-9001d3dc362a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Index old' = if(a_Dobavljaci[Potrazuje novo]<>0, FORMAT(a_Dobavljaci[DatumDospeca],"YYYYMMDD") & a_Dobavljaci[BrDok] & a_Dobavljaci[BrFinNal])
+		lineageTag: abe6cac1-654c-46d8-a867-86ea4dc4d4b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Index za pretplatu' = if(a_Dobavljaci[Duguje novo]<>0, FORMAT(a_Dobavljaci[DatumDospeca],"YYYYMMDD") & a_Dobavljaci[BrDok])
+		lineageTag: b9f756f2-277e-4f34-b260-eee4e2266372
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duguje Total' = CALCULATE(sum(a_Dobavljaci[Duguje novo]),FILTER(a_Dobavljaci,a_Dobavljaci[SifPar] = EARLIER(a_Dobavljaci[SifPar])))
+		lineageTag: 3ed8b0a9-c8bc-4bc8-8a0b-bea4a2ceaf8b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Potrazuje Total' = CALCULATE(sum('a_Dobavljaci'[Potrazuje novo]),FILTER('a_Dobavljaci','a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar])))
+		lineageTag: f951f6d5-4000-41bf-b104-48f2d4146a6b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'U pretplati' = if(a_Dobavljaci[Duguje Total]> a_Dobavljaci[Potrazuje Total] + 2,"Da","Ne")
+		lineageTag: c05167b1-c5bc-4b0b-af62-41abddda3dfd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duguje nerasporedjeno kupac total' = CALCULATE(sum('a_Dobavljaci'[Duguje novo]),FILTER('a_Dobavljaci',/*'Dobavljači'azivanja[Datum valute]=date(1900,1,1) && */ 'a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar]) ))
+		lineageTag: 3877e0d7-8fda-4a97-8527-800c9d155ed4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Potrazuje kumulativ pre promene' = ```
+			CALCULATE(sum('a_Dobavljaci'[Potrazuje novo]), FILTER('a_Dobavljaci', 'a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar]) && 'a_Dobavljaci'[Index old]<EARLIER('a_Dobavljaci'[Index old]) ))
+			
+			```
+		lineageTag: 167ea81f-39ad-4cd1-b42e-ca38a2c19a14
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Potrazuje kumulativ' = 'a_Dobavljaci'[Potrazuje kumulativ pre promene] + 'a_Dobavljaci'[Potrazuje novo]
+		lineageTag: c7b2b044-e00f-4246-84a2-eeb89713fcc4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Duguje zatv' = ```
+			/*var max_index_pretplata = CALCULATE(max('a_Dobavljaci'[Index za pretplatu]),FILTER('a_Dobavljaci','a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar])))
+			return if('a_Dobavljaci'[Zatvoren dokument]="Ne", if( 'a_Dobavljaci'[Potrazuje kumulativ]  <= 'a_Dobavljaci'[Duguje nerasporedjeno kupac total],'a_Dobavljaci'[Potrazuje novo],
+			                            if('a_Dobavljaci'[Potrazuje kumulativ pre promene]<'a_Dobavljaci'[Duguje nerasporedjeno kupac total], 'a_Dobavljaci'[Duguje nerasporedjeno kupac total] - 'a_Dobavljaci'[Potrazuje kumulativ pre promene],0)) + if('a_Dobavljaci'[Index za pretplatu] = max_index_pretplata && 'a_Dobavljaci'[U pretplati] = "Da", 'a_Dobavljaci'[Duguje Total] - 'a_Dobavljaci'[Potrazuje Total])*/
+			 var max_index_pretplata = CALCULATE(max('a_Dobavljaci'[Index za pretplatu]),FILTER('a_Dobavljaci','a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar])))
+			var uslov = if('a_Dobavljaci'[Duguje nerasporedjeno kupac total]<>0,TRUE(),FALSE())
+			return  if(uslov,
+			            if( 'a_Dobavljaci'[Potrazuje kumulativ] <= 'a_Dobavljaci'[Duguje nerasporedjeno kupac total],'a_Dobavljaci'[Potrazuje novo],
+			                            if('a_Dobavljaci'[Potrazuje kumulativ pre promene]<'a_Dobavljaci'[Duguje nerasporedjeno kupac total], 'a_Dobavljaci'[Duguje nerasporedjeno kupac total] - 'a_Dobavljaci'[Potrazuje kumulativ pre promene],0)) 
+			                            
+			                        + if('a_Dobavljaci'[Index za pretplatu] = max_index_pretplata && 'a_Dobavljaci'[U pretplati] = "Da", 'a_Dobavljaci'[Duguje Total] - 'a_Dobavljaci'[Potrazuje Total]), 'a_Dobavljaci'[Duguje novo])
+			```
+		lineageTag: 11c06a8d-c569-4ef8-95bc-67e0abd6a585
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo zatv' = a_Dobavljaci[Potrazuje novo] - a_Dobavljaci[Duguje zatv]
+		lineageTag: aa11a996-455e-47e0-b706-4b9283cebe27
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo col' = ```
+			'a_Dobavljaci'[IznPot] - 'a_Dobavljaci'[IznDug] 
+			```
+		lineageTag: 50e3555b-0e68-4210-a381-2326708da3d9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo razlika' = [Saldo col] - 'a_Dobavljaci'[Saldo zatv]
+		lineageTag: 9ca60c22-3998-4b81-ae33-1e2e3490f554
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b238c92-3177-4ac1-aeb9-85e7655f9429
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DatumValute novo' = if(ISBLANK('a_Dobavljaci'[DatumDospeca]),'a_Dobavljaci'[DatumKnjizenjaFN],'a_Dobavljaci'[DatumDospeca])
+		formatString: General Date
+		lineageTag: 9eb32698-d18a-443f-8a9f-945d0e2c72bf
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: bca0c135-0a49-43ea-9501-a19e37cb347a
+			defaultHierarchy: LocalDateTable_d2284244-3881-40a0-99b0-9878a545f309.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Datum valute veznog' =
+			//var prvi_datum_knjizenja = CALCULATE(min('a_Dobavljaci'[DatumKnjizenjaFN]), FILTER('a_Dobavljaci', 'a_Dobavljaci'[BrDok] = EARLIER('a_Dobavljaci'[BrDok]) && 'a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar])))
+			 CALCULATE(min('a_Dobavljaci'[DatumValute novo]), FILTER('a_Dobavljaci', 'a_Dobavljaci'[VezniDok] = EARLIER('a_Dobavljaci'[VezniDok]) && 'a_Dobavljaci'[SifPar] = EARLIER('a_Dobavljaci'[SifPar]) /* && 'a_Dobavljaci'[DatumKnjizenjaFN] = prvi_datum_knjizenja*/))
+		formatString: General Date
+		lineageTag: 31e67425-a63d-4216-a00c-37356971cf3f
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 752c769a-e458-423f-b684-571f9ccd501d
+			defaultHierarchy: LocalDateTable_b497cdae-0a44-41c2-9b77-d8584aeb31c7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kurs = ```
+			var kurs = LOOKUPVALUE('b_vwPowerBIKurs'[srednji],'b_vwPowerBIKurs'[datum], 'a_Dobavljaci'[DatumKnjizenjaFN])
+			var max_kurs = LOOKUPVALUE('b_vwPowerBIKurs'[srednji], 'b_vwPowerBIKurs'[datum], max('b_vwPowerBIKurs'[datum]))
+			RETURN if(ISBLANK(kurs), max_kurs, kurs)
+			
+			```
+		lineageTag: ca1943c9-2498-4cc1-99fc-acc69a099a89
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo col EUR' =
+			// ROUND('a_Dobavljaci'[Saldo col]/'a_Dobavljaci'[Kurs],2)
+			
+			var kurs1 = if(ISBLANK(a_Dobavljaci[Kurs]), LOOKUPVALUE(b_vwPowerBIKurs[srednji],b_vwPowerBIKurs[datum], max(vwPowerBIKurs[datum])),a_Dobavljaci[Kurs])
+			
+			return ROUND(divide(a_Dobavljaci[Saldo col],kurs1),2)
+		lineageTag: 1d9506a9-6515-4002-8c00-58c98dc0a6b3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo po dokumentu' =
+			var saldo_po_dokumentu = CALCULATE(sum(a_Dobavljaci[Saldo]),FILTER(a_Dobavljaci,a_Dobavljaci[BrDok] = EARLIER(a_Dobavljaci[BrDok])))
+			return round(saldo_po_dokumentu,0)
+		lineageTag: 2513e12c-eecf-4851-af6f-c2c41f334210
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Zatvoren dokument' = if('a_Dobavljaci'[Saldo po dokumentu]=0,"Da","Ne")
+		lineageTag: 3b1f30ed-e39b-4a3a-923b-32f569498ddb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo zatv EUR' = DIVIDE('a_Dobavljaci'[Saldo zatv], 'a_Dobavljaci'[Kurs], BLANK())
+		lineageTag: 9b675bf7-1bf5-4ada-9cea-e9b902574f0e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '21. Grupa konta'
+		dataType: string
+		lineageTag: 387ab207-8355-42ef-9939-9cf1202da5da
+		summarizeBy: none
+		sourceColumn: 21. Grupa konta
+
+		annotation SummarizationSetBy = Automatic
+
+	column '22. Klasa konta'
+		dataType: string
+		lineageTag: 992b4f48-62f1-48cd-9435-577cef2f51eb
+		summarizeBy: none
+		sourceColumn: 22. Klasa konta
+
+		annotation SummarizationSetBy = Automatic
+
+	column '23. Konto i naziv'
+		dataType: string
+		lineageTag: 8c46cfc1-b246-403c-bd86-ad96644be6d2
+		summarizeBy: none
+		sourceColumn: 23. Konto i naziv
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Potrazni saldo'
+		dataType: double
+		lineageTag: 8007eae7-2d76-4033-bca8-444ba0d900fd
+		summarizeBy: sum
+		sourceColumn: Potrazni saldo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dana =
+			var dist =  ABS( DATEDIFF(a_Dobavljaci[Datum valute veznog],TODAY(),DAY) )
+			RETURN MAX(dist, 1)
+		formatString: 0
+		lineageTag: 8627d3f8-f3e8-4811-b548-d5b5c687eb51
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Datum valute dodatno' = a_Dobavljaci[DatumDospeca] + 0
+		formatString: General Date
+		lineageTag: a8ce741b-e46e-4696-8c89-573e398ec019
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 4a08f2ee-e42c-4c57-a9a2-05a9f61085fd
+			defaultHierarchy: LocalDateTable_1feb98e5-66af-420b-b0c7-dad7ccbb81bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dospelo/Nedospelo = if(a_Dobavljaci[Datum valute veznog]<=TODAY(),"Dospelo","Nedospelo")
+		lineageTag: 7d060de1-e24c-43e7-9f51-9c15623128f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duguje kumulativ' = a_Dobavljaci[Duguje kumulativ pre promene] + a_Dobavljaci[Duguje novo]
+		lineageTag: da0742be-3492-4e2d-9493-308e4875f65b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duguje kumulativ pre promene' = CALCULATE(sum(a_Dobavljaci[Duguje novo]), FILTER(a_Dobavljaci, a_Dobavljaci[SifPar] = EARLIER(a_Dobavljaci[SifPar]) && a_Dobavljaci[Index old]<EARLIER(a_Dobavljaci[Index old])))
+		lineageTag: 2439c74f-4b23-4ca2-a683-982c37cd1a81
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Indikator nedospelih obaveza' = if(a_Dobavljaci[IznPot]<> 0 && a_Dobavljaci[DatumKnjizenjaFN] = a_Dobavljaci[DatumDospeca] && a_Dobavljaci[Saldo po dokumentu]<> 0,1,0)
+		formatString: 0
+		lineageTag: 07d2d3a5-6cec-4f98-8c78-262faf71fa79
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Obaveze nerasporedjeno kupac total' = CALCULATE(sum(a_Dobavljaci[Obaveze novo]),FILTER(a_Dobavljaci,/*Potrazivanja[Datum valute]=date(1900,1,1) && */ a_Dobavljaci[SifPar] = EARLIER(a_Dobavljaci[SifPar])))
+		lineageTag: 255536f4-66fc-416f-922d-ce454feba750
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Obaveze novo' = if(a_Dobavljaci[IznDug]<>0 && (a_Dobavljaci[DatumDospeca]=date(1900,1,1)  || a_Dobavljaci[IznDug]<0  ), -1 * a_Dobavljaci[IznDug], a_Dobavljaci[IznDug])
+		lineageTag: 9657f4d1-69e1-4a6a-973f-cc3bd8c6fa81
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Obaveze Total' = CALCULATE(sum(a_Dobavljaci[IznPot]),FILTER(a_Dobavljaci,a_Dobavljaci[SifPar] = EARLIER(a_Dobavljaci[SifPar])))
+		lineageTag: a460bd21-c576-4349-959e-394e7f6ebfcf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Obaveze zatv' =
+			var max_index_pretplata = CALCULATE(max(a_Dobavljaci[Index za pretplatu]),FILTER(a_Dobavljaci,a_Dobavljaci[SifPar] = EARLIER(a_Dobavljaci[SifPar])))
+			return  if( a_Dobavljaci[Duguje kumulativ] <= a_Dobavljaci[Obaveze nerasporedjeno kupac total],a_Dobavljaci[Duguje novo],
+			                            if(a_Dobavljaci[Duguje kumulativ pre promene]<a_Dobavljaci[Obaveze nerasporedjeno kupac total], a_Dobavljaci[Obaveze nerasporedjeno kupac total] - a_Dobavljaci[Duguje kumulativ pre promene],0)) + if(a_Dobavljaci[Index za pretplatu] = max_index_pretplata && a_Dobavljaci[U pretplati] = "Da", a_Dobavljaci[Obaveze Total] - a_Dobavljaci[Duguje Total])
+		lineageTag: d95a272a-87b7-42f3-8928-06def9ff1e4d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Grupa konta 3'
+		dataType: string
+		lineageTag: 142e2ae3-7f36-4c82-94d5-22503dccfe41
+		summarizeBy: none
+		sourceColumn: Grupa konta 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrDok
+		dataType: string
+		lineageTag: b9e79876-945b-41cc-bca4-1c33e3f0073a
+		summarizeBy: none
+		sourceColumn: BrDok
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kod
+		dataType: string
+		lineageTag: e384147e-d22f-4ab4-8c21-a7e98a7a47c4
+		summarizeBy: none
+		sourceColumn: Kod
+
+		annotation SummarizationSetBy = Automatic
+
+	column NazKod
+		dataType: string
+		lineageTag: 885c605e-704a-42af-9104-bbecbad07e57
+		summarizeBy: none
+		sourceColumn: NazKod
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatDok
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef7486a6-ebe5-4dfe-b202-8e6deb6de8ac
+		summarizeBy: none
+		sourceColumn: DatDok
+
+		variation Variation
+			isDefault
+			relationship: e8fc8558-9b05-4f24-bc4f-80da168abadf
+			defaultHierarchy: LocalDateTable_93ea549e-8eec-4686-b026-dfb912e34e42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatumKnjizenjaFN
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb2157df-c67f-40f2-bf2c-323d90fc7450
+		summarizeBy: none
+		sourceColumn: DatumKnjizenjaFN
+
+		variation Variation
+			isDefault
+			relationship: 861b7ebf-8d4f-4da6-a66e-a6d7067e1c44
+			defaultHierarchy: LocalDateTable_9fb94319-f7d6-4619-affc-2aceab7d9883.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatumDospeca
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 29b6a481-d503-4bc4-9b51-57f4c3d4dbbd
+		summarizeBy: none
+		sourceColumn: DatumDospeca
+
+		variation Variation
+			isDefault
+			relationship: 35fe42b1-1a3d-44a5-9524-4b53b06e0e53
+			defaultHierarchy: LocalDateTable_6c0b45a4-a273-4efa-a553-dbdc24c5938f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acKeyView
+		dataType: string
+		lineageTag: 4e1b061f-8db1-4507-935d-f06f032860bc
+		summarizeBy: none
+		sourceColumn: acKeyView
+
+		annotation SummarizationSetBy = Automatic
+
+	column IznDug
+		dataType: double
+		lineageTag: 5d1e155b-8b96-4253-b519-56124bf0e4d2
+		summarizeBy: sum
+		sourceColumn: IznDug
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IznPot
+		dataType: double
+		lineageTag: 1acf9741-3c7e-45cb-8e0b-dcfe390e0c5e
+		summarizeBy: sum
+		sourceColumn: IznPot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Saldo
+		dataType: double
+		lineageTag: 021ff52f-bdbb-48bc-87b9-e0eb5c7ca7a7
+		summarizeBy: sum
+		sourceColumn: Saldo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Konto
+		dataType: string
+		lineageTag: edbf2bf3-6800-4035-a9c9-543a4f5c91ff
+		summarizeBy: none
+		sourceColumn: Konto
+
+		annotation SummarizationSetBy = Automatic
+
+	column KontraKonto
+		dataType: string
+		lineageTag: cb7fd053-d5fa-4a7f-bb0a-130c10f84581
+		summarizeBy: none
+		sourceColumn: KontraKonto
+
+		annotation SummarizationSetBy = Automatic
+
+	column SifOJ
+		dataType: string
+		lineageTag: aa0e6798-0ef8-4e9a-ad64-27363efe90fa
+		summarizeBy: none
+		sourceColumn: SifOJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column SifPar
+		dataType: string
+		lineageTag: 27c0266e-6290-40ef-824c-a59e332e4402
+		summarizeBy: none
+		sourceColumn: SifPar
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrFinNal
+		dataType: string
+		lineageTag: 0d985049-6e82-4906-a7ab-bc4f60156fbd
+		summarizeBy: none
+		sourceColumn: BrFinNal
+
+		annotation SummarizationSetBy = Automatic
+
+	column acForeignDoc
+		dataType: string
+		lineageTag: 12f6e37e-0fd8-4124-a19d-30ea9e7ecaa9
+		summarizeBy: none
+		sourceColumn: acForeignDoc
+
+		annotation SummarizationSetBy = Automatic
+
+	column VezniDok
+		dataType: string
+		lineageTag: e33cf750-7bf6-47f2-a8fe-5b5862625c26
+		summarizeBy: none
+		sourceColumn: VezniDok
+
+		annotation SummarizationSetBy = Automatic
+
+	column anOrgNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 79f76079-2102-4020-bd98-825ea85dfdb7
+		summarizeBy: sum
+		sourceColumn: anOrgNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column '24. m.Bilans'
+		dataType: string
+		lineageTag: 9087dfbe-14c5-4228-bb40-1d8f2a0faf1e
+		summarizeBy: none
+		sourceColumn: 24. m.Bilans
+
+		annotation SummarizationSetBy = Automatic
+
+	column Godina
+		dataType: int64
+		formatString: 0
+		lineageTag: 507de656-2207-4ec5-8885-959dd0086003
+		summarizeBy: sum
+		sourceColumn: Godina
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupa = CALCULATE(min(b_Aged_Debtor_Groups[Groups]), FILTER(b_Aged_Debtor_Groups, b_Aged_Debtor_Groups[Min] <= a_Dobavljaci[Dana] && b_Aged_Debtor_Groups[Max]>= a_Dobavljaci[Dana]))
+		lineageTag: 12f3bf4e-d87a-46c0-9ccf-c6da1d98abed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition a_Dobavljaci-8e2a1bde-f6c5-4eea-bc0f-6a780b206b43 = m
+		mode: import
+		source =
+				let
+				    dbo_UnijaUpitKontFinansije1 = a_Glavna_knjiga,
+				    #"Filtered Rows" = Table.SelectRows(dbo_UnijaUpitKontFinansije1, each Text.StartsWith([Konto], "43") ),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [Godina] >= 2025),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows1",{{"DatumKnjizenjaFN", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navigation
+

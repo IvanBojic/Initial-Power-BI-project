@@ -1,0 +1,62 @@
+table 'Bilans stanja parametar ds'
+	lineageTag: 75e309f0-2f57-49ef-88de-096f7de6d790
+
+	measure 'Bilans stanja parametar LY 1' = CALCULATE(SUMX('Bilans stanja parametar dt','Bilans stanja parametar dt'[Bilans stanja parametar dt]),DATEADD('b_Calendar'[Date],-1,YEAR))
+		formatString: 0
+		lineageTag: aae71606-1db5-46c9-886e-84222017e6c8
+
+	column 'Bilans stanja parametar ds'
+		lineageTag: e3039775-7051-49ea-8ff6-f7072a8db1bc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Bilans stanja parametar Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Bilans stanja parametar Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bilans stanja parametar Fields'
+		isHidden
+		lineageTag: 16dfea57-9404-464e-be15-f2ed41783697
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Bilans stanja parametar Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bilans stanja parametar Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8c61cdb8-188c-4bd3-a71d-e9e169365ff0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bilans stanja parametar ds dt' = calculated
+		mode: import
+		source =
+				{
+				    ("Stalna imovina", NAMEOF('b_Linije_bilansa_stanja'[DM Stalna imovina ds]), 0),
+				    ("Zalihe", NAMEOF('b_Linije_bilansa_stanja'[DM Zalihe ds]), 1),
+				    ("Potraživanja", NAMEOF('b_Linije_bilansa_stanja'[DM Potraživanja ds]), 2),
+				    ("Keš", NAMEOF('b_Linije_bilansa_stanja'[DM Keš ds]), 3),
+				    ("Ostala aktiva", NAMEOF('b_Linije_bilansa_stanja'[DM Ostala aktiva ds]), 4),
+				    ("Total aktiva", NAMEOF('b_Linije_bilansa_stanja'[DM Total aktiva ds]), 5),
+				    ("Kapital", NAMEOF('b_Linije_bilansa_stanja'[DM Kapital]), 6),
+				    ("Banke dugoročni", NAMEOF('b_Linije_bilansa_stanja'[DM Banke dugoročni ds]), 7),
+				    ("Banke kratkoročni", NAMEOF('b_Linije_bilansa_stanja'[DM Banke kratkoročni ds]), 8),
+				    ("Dobavljači", NAMEOF('b_Linije_bilansa_stanja'[DM Dobavljači ds]), 9),
+				    ("Ostala pasiva", NAMEOF('b_Linije_bilansa_stanja'[DM Ostala pasiva ds]), 10),
+				    ("Total pasiva", NAMEOF('b_Linije_bilansa_stanja'[DM Total pasiva ds]), 11)
+				}
+
+	annotation PBI_Id = 5af47d31c8c9438e982f0fbc51b5395d
+

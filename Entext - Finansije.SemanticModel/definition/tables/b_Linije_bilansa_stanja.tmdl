@@ -1,0 +1,1131 @@
+table b_Linije_bilansa_stanja
+	lineageTag: 62f9dc5a-169d-4d4c-9c07-7db4d0c60c74
+
+	measure 'm.Stalna imovina dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Klasa_konta] = "0"))
+		displayFolder: 1. Aktiva dt
+		lineageTag: be076f00-e3ae-48bd-be4a-a0c501eea2bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Zalihe dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Klasa_konta] = "1"))
+		displayFolder: 1. Aktiva dt
+		lineageTag: 1ed659b8-5ae4-455f-96a3-0fbe184557f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Potrazivanja dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"20","21","22","23"}))
+		displayFolder: 1. Aktiva dt
+		lineageTag: f9ebe1d1-c5a5-4fa5-94e6-d3bd6df99e2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala aktiva dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"25","26","27","28","29"}))
+		displayFolder: 1. Aktiva dt
+		lineageTag: 460c7c43-7d36-46bb-b3a3-9bbfe67b8018
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Keš dt' = CALCULATE([m.saldo dugovni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "24"))
+		displayFolder: 1. Aktiva dt
+		lineageTag: c82db7f5-82d6-4aec-ba2e-dd57d5fb70e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total aktiva dt' = [m.Stalna imovina dt]+[m.Zalihe dt]+[m.Potrazivanja dt]+[m.Ostala aktiva dt]+[m.Keš dt]
+		displayFolder: 1. Aktiva dt
+		lineageTag: 1bca7e4c-eaff-4e41-9add-1048be606dba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital Ratio kumulativ dt' = [m.Total aktiva kumulativ dt] - ([m.Banke dugoročni kumulativ dt] + [m.Banke kratkoročni kumulativ dt] + [m.Dobavljači kumulativ dt] + [m.Ostala pasiva kumulativ dt])
+		displayFolder: 2. Pasiva dt
+		lineageTag: b8f4210c-1ae2-4473-8d4d-b4e23aa721ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke dugorocni dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"40","41"}))
+		displayFolder: 2. Pasiva dt
+		lineageTag: 841d47d4-7a3b-4bc0-a29a-5465973c9415
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke kratkorocni dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "42"))
+		displayFolder: 2. Pasiva dt
+		lineageTag: 823c2e24-16e2-4cb8-8c66-46bc139befa2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Dobavljaci dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] = "43"))
+		displayFolder: 2. Pasiva dt
+		lineageTag: 9871a908-0622-409d-a2dd-68ca5ae9e3be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala pasiva dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Grupa_konta_2] in {"44","45","46","47","48","49"}))
+		displayFolder: 2. Pasiva dt
+		lineageTag: e5efd1d0-7006-497a-a814-fa9ec2de8547
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total pasiva dt' = [m.Kapital dt]+[m.Banke dugorocni dt]+[m.Banke kratkorocni dt]+[m.Dobavljaci dt]+[m.Ostala pasiva dt]
+		displayFolder: 2. Pasiva dt
+		lineageTag: 0bba7d04-7a83-4fd5-aaa1-b9a969f04d42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Stalna imovina kumulativ dt' = ```
+			CALCULATE(
+			    [m.Stalna imovina dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 74a2c0a0-02c3-4c9a-9462-9a719174f4c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Zalihe kumulativ dt' = ```
+			CALCULATE(
+			    [m.Zalihe dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 0c347993-9919-4b39-a447-d614a56886cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Potraživanja kumulativ dt' = ```
+			CALCULATE(
+			    [m.Potrazivanja dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: b60973ea-5ee8-4192-ac3d-055810985372
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Keš kumulativ dt' = ```
+			CALCULATE(
+			    [m.Keš dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 9f4abb07-2371-4c83-b38b-86629825f293
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala aktiva kumulativ dt' = ```
+			CALCULATE(
+			    [m.Ostala aktiva dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 3e05687b-86bd-4e4a-979a-45731d0dfce0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital kumulativ dt' = ```
+			CALCULATE(
+			    [m.Kapital dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 87bbdfc2-3c54-49a1-931a-93c15dde4973
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke dugoročni kumulativ dt' = ```
+			CALCULATE(
+			    [m.Banke dugorocni dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: aab42882-58bc-4847-baae-7461cc0b25b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke kratkoročni kumulativ dt' = ```
+			CALCULATE(
+			    [m.Banke kratkorocni dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: ac8e2385-fa0d-4378-8d33-39c82f56995b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Dobavljači kumulativ dt' = ```
+			CALCULATE(
+			    [m.Dobavljaci dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: fd0af319-07ee-4317-86c8-391063e3c289
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala pasiva kumulativ dt' = ```
+			CALCULATE(
+			    [m.Ostala pasiva dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: e7f0b8ed-389d-4767-8c37-34ae749979c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total pasiva kumulativ dt' = ```
+			CALCULATE(
+			    [m.Total pasiva dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: f58255ac-6e82-4405-b83c-83c34800b8f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total aktiva kumulativ dt' = ```
+			CALCULATE(
+			    [m.Total aktiva dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ dt
+		lineageTag: 33ee4146-47a4-46c7-8aff-2508126878b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DM Stalna imovina dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Stalna imovina kumulativ dt], [m.Stalna imovina dt])
+		displayFolder: 4. DM dt
+		lineageTag: 9e5e20b9-5f8b-43d5-bda6-b901d0b0cd78
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Zalihe dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Zalihe kumulativ dt], [m.Zalihe dt])
+		displayFolder: 4. DM dt
+		lineageTag: cb61c186-3ecb-4511-b9bb-ea0922d829fe
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Potraživanja dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Potraživanja kumulativ dt], [m.Potrazivanja dt])
+		displayFolder: 4. DM dt
+		lineageTag: f6028f29-6d5d-4a65-b249-37d527a44098
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Keš dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Keš kumulativ dt], [m.Keš dt])
+		displayFolder: 4. DM dt
+		lineageTag: 7b8d8fc2-b9b1-4cbd-a941-c67613d9bde0
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostala aktiva dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Ostala aktiva kumulativ dt], [m.Ostala aktiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: 9aeb5261-8770-4740-8b5b-6f82b6c15f67
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Total aktiva dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Total aktiva kumulativ dt], [m.Total aktiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: dcb55e8c-68d5-4040-9b8b-55234d912aa9
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Kapital dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Kapital kumulativ dt], [m.Kapital dt])
+		displayFolder: 4. DM dt
+		lineageTag: e0b4ad11-36df-4d97-8fd5-ba783ce03468
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Banke dugoročni dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Banke dugoročni kumulativ dt], [m.Banke dugorocni dt])
+		displayFolder: 4. DM dt
+		lineageTag: cdeb0ae9-1bc6-4790-ae1a-7988d8f79534
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Banke kratkoročni dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Banke kratkoročni kumulativ dt], [m.Banke kratkorocni dt])
+		displayFolder: 4. DM dt
+		lineageTag: 0fdd40e0-cfa8-4c35-8efe-c270578f497e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Dobavljači dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Dobavljači kumulativ dt], [m.Dobavljaci dt])
+		displayFolder: 4. DM dt
+		lineageTag: 84fac92c-f3db-417a-ab3c-0afc6415859e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostala pasiva dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Ostala pasiva kumulativ dt], [m.Ostala pasiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: c2ba9469-29ab-40d3-b8c4-fba11bfbb091
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Total pasiva dt' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Total pasiva kumulativ dt], [m.Total pasiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: 1ca77781-b7b7-4be4-8d29-bd2ddc73ea16
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS dt' =
+			SWITCH(
+			        SELECTEDVALUE('b_Linije_bilansa_stanja'[Lines]),
+			        "Stalna imovina", [m.Stalna imovina dt],
+			        "Zalihe", [m.Zalihe dt],
+			        "Potraživanja", [m.Potrazivanja dt],
+			        "Ostala aktiva", [m.Ostala aktiva dt],
+			        "Keš", [m.Keš dt],
+			        "Total aktiva", [m.Total aktiva dt],
+			        "Kapital", [m.Kapital dt],
+			        "Banke dugoročni", [m.Banke dugorocni dt],
+			        "Banke kratkoročni", [m.Banke kratkorocni dt],
+			        "Dobavljači", [m.Dobavljaci dt],
+			        "Ostala pasiva", [m.Ostala pasiva dt],
+			        "Total pasiva", [m.Total pasiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: e2e84f34-aa81-4a2a-bdd5-a2149a31cb40
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS LY dt' = CALCULATE([Value BS dt],DATEADD('b_Calendar'[Date],-1,YEAR))
+		displayFolder: 4. DM dt
+		lineageTag: ebb73634-4a52-4282-a56c-c736fffafbb6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Delta value BS dt' = [Value BS dt]-[Value BS LY dt]
+		displayFolder: 4. DM dt
+		lineageTag: d55ec58f-02c3-42ed-8f7a-681e8f74eac6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'delta perc value BS dt' = ([Value BS dt]/[Value BS LY dt])-1
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. DM dt
+		lineageTag: c0e24d77-06c3-474c-bd98-361ed60fc595
+
+	measure 'Value BS kumulativ dt' = ```
+			CALCULATE(
+			    [Value BS dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM dt
+		lineageTag: fbd2ceb5-3f13-4536-b215-8aabe6012b4d
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM value BS dt' = ```
+			
+			VAR LogicTest = 
+			COUNTROWS(DISTINCT(
+			    FILTER(
+			        ALLSELECTED('b_Nacin_posmatranja_izveštaja'),
+			        'b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja] = "Kumulativ"
+			    )
+			)) = 1
+			RETURN
+			IF(
+			    LogicTest,
+			    [Value BS kumulativ dt],
+			    VAR LogicTest = 
+			COUNTROWS(DISTINCT(
+			    FILTER(
+			        ALLSELECTED('b_Nacin_posmatranja_izveštaja'),
+			        'b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja] = "Mesečno"
+			    )
+			)) = 1
+			RETURN 
+			IF(
+			    LogicTest,
+			    [Value BS dt],
+			    BLANK()
+			)
+			)
+			    
+			 
+			```
+		displayFolder: 4. DM dt
+		lineageTag: f735c1df-5905-40c4-af95-4fc1201320be
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Kapital dt' = CALCULATE([m.saldo potrazni dt],FILTER('a_Glavna_knjiga','a_Glavna_knjiga'[Klasa_konta] = "3"))
+		displayFolder: 4. DM dt
+		lineageTag: 8c600d8f-1517-4048-9ddf-4f97cdd0cdec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DM Value BS LY dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS LY kumulativ dt], [Value BS LY dt])
+		displayFolder: 4. DM dt
+		lineageTag: 602e6412-c1ef-44eb-9014-21d026a084b7
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value BS -2Y dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS -2Y kumulativ dt], [Value BS -2Y dt])
+		displayFolder: 4. DM dt
+		lineageTag: 8ef8fa06-33f8-483b-b94d-24add1c3d77a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value BS -3Y dt' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS -3Y kumulativ dt], [Value BS -3Y dt])
+		displayFolder: 4. DM dt
+		lineageTag: 37980fe5-015f-49fd-88cc-3166c2c98590
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS LY kumulativ dt' = ```
+			CALCULATE(
+			    [Value BS LY dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM dt
+		lineageTag: a12f875f-0729-4720-8320-4ae14a6a162c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS -2Y dt' = CALCULATE([Value BS dt],DATEADD('b_Calendar'[Date],-2,YEAR))
+		displayFolder: 4. DM dt
+		lineageTag: 6a32f2d5-f296-44c9-9fac-84229ea27b23
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS -3Y dt' = CALCULATE([Value BS dt],DATEADD('b_Calendar'[Date],-3,YEAR))
+		displayFolder: 4. DM dt
+		lineageTag: 6b401a06-63ed-49a6-ae27-bf60437ddb2c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS -2Y kumulativ dt' = ```
+			CALCULATE(
+			    [Value BS -2Y dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM dt
+		lineageTag: 67c45225-6dbd-40a4-b635-e5806ffeeba8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS -3Y kumulativ dt' = ```
+			CALCULATE(
+			    [Value BS -3Y dt],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM dt
+		lineageTag: 80a24abd-9d9c-4e03-89f0-15d1905c6344
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital Ratio dt' = [m.Total aktiva dt] - ([m.Banke dugorocni dt] + [m.Banke kratkorocni dt] + [m.Dobavljaci dt] + [m.Ostala pasiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: d0600e11-41e0-4929-a4fb-f5385eb13c84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS ratio dt' =
+			SWITCH(
+			        SELECTEDVALUE('b_Linije_bilansa_stanja'[Lines]),
+			        "Stalna imovina", [m.Stalna imovina dt],
+			        "Zalihe", [m.Zalihe dt],
+			        "Potraživanja", [m.Potrazivanja dt],
+			        "Ostala aktiva", [m.Ostala aktiva dt],
+			        "Keš", [m.Keš dt],
+			        "Total aktiva", [m.Total aktiva dt],
+			        "Kapital", [m.Kapital Ratio dt],
+			        "Banke dugoročni", [m.Banke dugorocni dt],
+			        "Banke kratkoročni", [m.Banke kratkorocni dt],
+			        "Dobavljači", [m.Dobavljaci dt],
+			        "Ostala pasiva", [m.Ostala pasiva dt],
+			        "Total pasiva", [m.Total pasiva dt])
+		displayFolder: 4. DM dt
+		lineageTag: db121835-b3f8-4328-b5c3-ec85554dd3ae
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Stalna imovina ds' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[22. Klasa konta] = "0"))
+		displayFolder: 1. Aktiva ds
+		lineageTag: 9f0672bb-3290-45f3-a690-cb429bab94ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Zalihe ds' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[22. Klasa konta] = "1"))
+		displayFolder: 1. Aktiva ds
+		lineageTag: d7af3dd0-e7ec-4a0a-8b99-555b6ddcd6c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Potrazivanja ds' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"20","21","22","23"}))
+		displayFolder: 1. Aktiva ds
+		lineageTag: abd093c3-03f3-4710-83ed-25db87b6b5f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala aktiva ds' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"25","26","27","28","29"}))
+		displayFolder: 1. Aktiva ds
+		lineageTag: 74ca4820-478f-4a13-9dc6-f02348f9b685
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Keš ds' = CALCULATE([m.saldo dugovni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "24"))
+		displayFolder: 1. Aktiva ds
+		lineageTag: f27ff0d1-d899-4be4-9968-e9ad04169383
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total aktiva ds' = [m.Stalna imovina ds]+[m.Zalihe ds]+[m.Potrazivanja ds]+[m.Ostala aktiva ds]+[m.Keš ds]
+		displayFolder: 1. Aktiva ds
+		lineageTag: 5eaaf119-3b7c-45f8-bc14-07342d161293
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital Ratio kumulativ ds' = [m.Total aktiva kumulativ ds] - ([m.Banke dugoročni kumulativ ds] + [m.Banke kratkoročni kumulativ ds] + [m.Dobavljači kumulativ ds] + [m.Ostala pasiva kumulativ ds])
+		displayFolder: 2. Pasiva ds
+		lineageTag: 8e95dd72-7205-477f-abe3-02ac38c7169e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke dugorocni ds' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"40","41"}))
+		displayFolder: 2. Pasiva ds
+		lineageTag: 43ec626c-e4ed-48d4-8b0d-70e5cfa31b78
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke kratkorocni ds' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "42"))
+		displayFolder: 2. Pasiva ds
+		lineageTag: 6af771ea-19dc-4d27-91f0-fe3a2a1901ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Dobavljaci ds' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] = "43"))
+		displayFolder: 2. Pasiva ds
+		lineageTag: eaa1c461-157c-4f3b-85e1-01ff0e1e55db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala pasiva ds' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[21. Grupa konta] in {"44","45","46","47","48","49"}))
+		displayFolder: 2. Pasiva ds
+		lineageTag: 3adaba72-8b2b-47e2-b58d-eda631efc6a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total pasiva ds' = [m.Kapital ds]+[m.Banke dugorocni ds]+[m.Banke kratkorocni ds]+[m.Dobavljaci ds]+[m.Ostala pasiva ds]
+		displayFolder: 2. Pasiva ds
+		lineageTag: 2ea30e71-2145-4925-8e08-403e4b5940b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS ds' =
+			SWITCH(
+			        SELECTEDVALUE('b_Linije_bilansa_stanja'[Lines]),
+			        "Stalna imovina", [m.Stalna imovina ds],
+			        "Zalihe", [m.Zalihe ds],
+			        "Potraživanja", [m.Potrazivanja ds],
+			        "Ostala aktiva", [m.Ostala aktiva ds],
+			        "Keš", [m.Keš ds],
+			        "Total aktiva", [m.Total aktiva ds],
+			        "Kapital", [m.Kapital ds],
+			        "Banke dugoročni", [m.Banke dugorocni ds],
+			        "Banke kratkoročni", [m.Banke kratkorocni ds],
+			        "Dobavljači", [m.Dobavljaci ds],
+			        "Ostala pasiva", [m.Ostala pasiva ds],
+			        "Total pasiva", [m.Total pasiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: 61e8a836-3c19-4704-804e-31ce0239721c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS LY ds' = CALCULATE([Value BS ds],DATEADD('b_Calendar'[Date],-1,YEAR))
+		displayFolder: 4. DM ds
+		lineageTag: c367cb21-5447-4f0a-95fd-8a765dd1ee41
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Delta value BS ds' = [Value BS ds]-[Value BS LY ds]
+		displayFolder: 4. DM ds
+		lineageTag: 29eabc74-e28a-4e71-bf78-3dc8e0fe9fa3
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'delta perc value BS ds' = ([Value BS ds]/[Value BS LY ds])-1
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. DM ds
+		lineageTag: f455f45b-c5b4-4ccf-84ff-78ffe5de056c
+
+	measure 'Value BS kumulativ ds' = ```
+			CALCULATE(
+			    [Value BS ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM ds
+		lineageTag: 6e010f3f-3b2f-4ea3-816d-be19523cdfd6
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM value BS ds' = ```
+			
+			VAR LogicTest = 
+			COUNTROWS(DISTINCT(
+			    FILTER(
+			        ALLSELECTED('b_Nacin_posmatranja_izveštaja'),
+			        'b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja] = "Kumulativ"
+			    )
+			)) = 1
+			RETURN
+			IF(
+			    LogicTest,
+			    [Value BS kumulativ ds],
+			    VAR LogicTest = 
+			COUNTROWS(DISTINCT(
+			    FILTER(
+			        ALLSELECTED('b_Nacin_posmatranja_izveštaja'),
+			        'b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja] = "Mesečno"
+			    )
+			)) = 1
+			RETURN 
+			IF(
+			    LogicTest,
+			    [Value BS ds],
+			    BLANK()
+			)
+			)
+			    
+			 
+			```
+		displayFolder: 4. DM ds
+		lineageTag: 59e3ff9f-2a49-4fbe-b28f-a1cfc8a246c2
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Kapital ds' = CALCULATE([m.saldo potrazni ds],FILTER('a. finansijski ds','a. finansijski ds'[22. Klasa konta] = "3"))
+		displayFolder: 4. DM ds
+		lineageTag: 92f5c7d7-3110-4bf3-8880-956a0d7a40e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DM Stalna imovina ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Stalna imovina kumulativ ds], [m.Stalna imovina ds])
+		displayFolder: 4. DM ds
+		lineageTag: 0e3f498a-c1ef-48b7-820a-961e7ab017ff
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Zalihe ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Zalihe kumulativ ds], [m.Zalihe ds])
+		displayFolder: 4. DM ds
+		lineageTag: 92706be9-af3d-439e-aa47-6839d629c5e0
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Potraživanja ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Potraživanja kumulativ ds], [m.Potrazivanja ds])
+		displayFolder: 4. DM ds
+		lineageTag: 8d7c9a7b-2b66-47b4-8d60-1daf8ce31066
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Keš ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Keš kumulativ ds], [m.Keš ds])
+		displayFolder: 4. DM ds
+		lineageTag: 974c366a-dbbe-434c-bbb8-bf1325e0aa0e
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostala aktiva ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Ostala aktiva kumulativ ds], [m.Ostala aktiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: 50165c2d-a570-4818-ac3e-70de341d45ff
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Total aktiva ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Total aktiva kumulativ ds], [m.Total aktiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: 69e1bb05-aaef-44c2-bc91-d3a1e62d499a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Kapital' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Kapital kumulativ ds], [m.Kapital ds])
+		displayFolder: 4. DM ds
+		lineageTag: fe410e4c-2f0b-4de1-ab04-5d107fe52b31
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Banke dugoročni ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Banke dugoročni kumulativ ds], [m.Banke dugorocni ds])
+		displayFolder: 4. DM ds
+		lineageTag: 9da03d86-9a32-4fd9-ba19-c16a16e90b48
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Banke kratkoročni ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Banke kratkoročni kumulativ ds], [m.Banke kratkorocni ds])
+		displayFolder: 4. DM ds
+		lineageTag: 42c92232-0c25-4715-a491-e56b86209859
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Dobavljači ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Dobavljači kumulativ ds], [m.Dobavljaci ds])
+		displayFolder: 4. DM ds
+		lineageTag: 80f13ef3-3848-48f3-b247-4cf51280daf8
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Ostala pasiva ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Ostala pasiva kumulativ ds], [m.Ostala pasiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: 9260bdd0-6b19-4ff7-9b5c-e27a20f82559
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Total pasiva ds' =
+			
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [m.Total pasiva kumulativ ds], [m.Total pasiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: a115b039-5f17-408f-828c-7a8a81f8f469
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value BS LY ds' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS LY kumulativ ds], [Value BS LY ds])
+		displayFolder: 4. DM ds
+		lineageTag: b934c838-b957-41f2-b60f-860e71e7500a
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value BS -2Y ds' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS -2Y kumulativ ds], [Value BS -2Y ds])
+		displayFolder: 4. DM ds
+		lineageTag: 08f12a53-f654-4a6f-8271-8c7f3713d1c4
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'DM Value BS -3Y ds' =
+			var selected = SELECTEDVALUE('b_Nacin_posmatranja_izveštaja'[Način posmatranja izveštaja])
+			RETURN if(selected = "Kumulativ", [Value BS -3Y kumulativ ds], [Value BS -3Y ds])
+		displayFolder: 4. DM ds
+		lineageTag: 54149b36-1a53-4ba2-abb0-6ab2cca2e812
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS LY kumulativ ds' = ```
+			CALCULATE(
+			    [Value BS LY ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM ds
+		lineageTag: 0d837fcd-8bff-45ac-bf2d-79bb2d8d9316
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS -2Y ds' = CALCULATE([Value BS ds],DATEADD('b_Calendar'[Date],-2,YEAR))
+		displayFolder: 4. DM ds
+		lineageTag: 468d4b95-4281-4d6f-9bf4-87d6a7989406
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS -3Y ds' = CALCULATE([Value BS ds],DATEADD('b_Calendar'[Date],-3,YEAR))
+		displayFolder: 4. DM ds
+		lineageTag: a0c2d783-1b36-471b-b593-13983d5d2001
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'Value BS -2Y kumulativ ds' = ```
+			CALCULATE(
+			    [Value BS -2Y ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM ds
+		lineageTag: 5f174240-b21e-40b9-9331-5cc24f5bb5b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS -3Y kumulativ ds' = ```
+			CALCULATE(
+			    [Value BS -3Y ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 4. DM ds
+		lineageTag: 82408b2d-9f80-481f-98fc-0f7ddb6432a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital Ratio ds' = [m.Total aktiva ds] - ([m.Banke dugorocni ds] + [m.Banke kratkorocni ds] + [m.Dobavljaci ds] + [m.Ostala pasiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: c348e8a4-7f6b-4d7e-849d-5fe4efaf3f8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value BS ratio ds' =
+			SWITCH(
+			        SELECTEDVALUE('b_Linije_bilansa_stanja'[Lines]),
+			        "Stalna imovina", [m.Stalna imovina ds],
+			        "Zalihe", [m.Zalihe ds],
+			        "Potraživanja", [m.Potrazivanja ds],
+			        "Ostala aktiva", [m.Ostala aktiva ds],
+			        "Keš", [m.Keš ds],
+			        "Total aktiva", [m.Total aktiva ds],
+			        "Kapital", [m.Kapital Ratio ds],
+			        "Banke dugoročni", [m.Banke dugorocni ds],
+			        "Banke kratkoročni", [m.Banke kratkorocni ds],
+			        "Dobavljači", [m.Dobavljaci ds],
+			        "Ostala pasiva", [m.Ostala pasiva ds],
+			        "Total pasiva", [m.Total pasiva ds])
+		displayFolder: 4. DM ds
+		lineageTag: 877f1ca9-c8ec-4534-8571-7921739cfd71
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Stalna imovina kumulativ ds' = ```
+			CALCULATE(
+			    [m.Stalna imovina ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: a21c5e1f-acea-4962-8872-de274823f1c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Zalihe kumulativ ds' = ```
+			CALCULATE(
+			    [m.Zalihe ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 307c24c1-51c7-4c34-8cc8-e8e9ae1ab99b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Potraživanja kumulativ ds' = ```
+			CALCULATE(
+			    [m.Potrazivanja ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: adf9bcf0-de4e-4bd7-ba4b-4073d6098ec2
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.Keš kumulativ ds' = ```
+			CALCULATE(
+			    [m.Keš ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 6625ffd9-fef5-4f31-8fa6-6948c3bc70ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala aktiva kumulativ ds' = ```
+			CALCULATE(
+			    [m.Ostala aktiva ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: d0af09c0-f4a8-45fb-a82c-73be97805e18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Kapital kumulativ ds' = ```
+			CALCULATE(
+			    [m.Kapital ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: eb0a44fb-1296-4bc6-bbe6-fe90fe836402
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke dugoročni kumulativ ds' = ```
+			CALCULATE(
+			    [m.Banke dugorocni ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 340b0704-aba4-4b3a-b9a9-48657df04ebd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Banke kratkoročni kumulativ ds' = ```
+			CALCULATE(
+			    [m.Banke kratkorocni ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 695ced8f-3a19-4105-a9a6-70886041def8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Dobavljači kumulativ ds' = ```
+			CALCULATE(
+			    [m.Dobavljaci ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: dd9d9ec3-edbd-444b-b04d-8178821cf8a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Ostala pasiva kumulativ ds' = ```
+			CALCULATE(
+			    [m.Ostala pasiva ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 7ab76fbb-54e1-43d1-a6f2-ecec2250839c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total pasiva kumulativ ds' = ```
+			CALCULATE(
+			    [m.Total pasiva ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: 40983e5d-6829-4cfc-8be8-c6b55aedd2d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Total aktiva kumulativ ds' = ```
+			CALCULATE(
+			    [m.Total aktiva ds],
+			    FILTER(
+			        ALLSELECTED('b_Calendar'[Date]),
+			        'b_Calendar'[Date] <= MAX ('b_Calendar'[Date])
+			    )  
+			)
+			```
+		displayFolder: 3. Kumulativ ds
+		lineageTag: d86d03f1-6ce8-4730-82b3-f7118c55841c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lines
+		dataType: string
+		lineageTag: dbce3eb6-87ba-44fb-84d4-5ac697bc66a4
+		summarizeBy: none
+		sourceColumn: Lines
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Highlight
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ddcbe12-514c-44a7-ad8d-37ac1f1c5bf8
+		summarizeBy: sum
+		sourceColumn: Highlight
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: ff5a2774-b2fc-4ef6-920e-781f9beffa58
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Linije_bilansa_stanja = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VY+9DoIwFEZfhXRmoP67GjcGTXSSMHxGoqW1JVB5Cx7CF3GC9/Jai+Bwl3NOmq9Jwg4WSiMQd1MLDRayiI6zNEzYCUrcMo8mDu2NLdG9RA2d9/HUmV1FDyGAtCS9mTsTZ93Tg5kDR0PpUHK6xbdEIUj5eOnYBlpmweVxNaVpGy28XI2kLGHlv147vTVn1CpH2/ScR+OxBaphLOejcT/zGcfp7+kb", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Lines = _t, Highlight = _t, Sort = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Lines", type text}, {"Highlight", Int64.Type}, {"Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

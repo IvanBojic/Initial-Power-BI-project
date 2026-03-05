@@ -1,0 +1,92 @@
+table b_Cash_flow
+	lineageTag: bbe3b1eb-c972-413e-8115-f17773e50f72
+
+	measure 'Value CF' = ```
+			var min_date = min('b_Calendar'[Date]) - 1
+			 var s = CALCULATE(SWITCH( SELECTEDVALUE('b_Cash_flow'[CF_line]),
+			"Neto dobit",[DM Neto dobit dt],
+			"Troškovi amortizacije i rezervisanja",[m.Troskovi amortizacije i rezervisanja dt],
+			"CFO profit",[m.CFO profit],
+			"Zalihe",-1* [m.Zalihe dt],
+			"Potrazivanja",-1* [m.Potrazivanja dt],
+			"Dobavljaci",[m.Dobavljaci dt],
+			"Ostala aktiva",-1* [m.Ostala aktiva dt],
+			"Ostala pasiva",[m.Ostala pasiva dt],
+			"CFO working capital",[m.CFO working capital],
+			"CFO",[m.CFO],
+			"CFI",[m.CFI],
+			"CFF",[m.CFF],
+			"Cash Flow SP",[m.Cash Flow SP],
+			"Cash flow",[m.Cash Flow SP]
+			), FILTER('a_Glavna_knjiga', 'a_Glavna_knjiga'[Indikator_pocetnog_stanja] = 0))  //iskljucio pocetno stanje, jer nam trebaju promene
+			+ 
+			if(SELECTEDVALUE('b_Cash_flow'[CF_line]) = "Cash flow",CALCULATE([m.Keš dt], FILTER(ALL('b_Calendar'), 'b_Calendar'[Year] = YEAR(min_date) && 'b_Calendar'[Date] <= min_date))) // dodajemo prethodno stanje keša
+			RETURN s
+			```
+		lineageTag: 3a66a474-3e1b-4d80-865e-c841d5398b3c
+
+		formatStringDefinition = SELECTEDVALUE('Unite Choice'[FormattingString])
+
+	measure 'm.CFO working capital' = -1*[m.Zalihe dt] -1 * [m.Potrazivanja dt] + [m.Dobavljaci dt] - [m.Ostala aktiva dt] + [m.Ostala pasiva dt]
+		lineageTag: 1f7735db-9652-4f7b-a7d7-ec64a9845cc9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.CFO profit' = [m.Neto dobit dt] + [m.Troskovi amortizacije i rezervisanja dt]
+		lineageTag: a6282829-28d9-4997-bb1f-13a2583f9894
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.CFO' = [m.CFO profit] + [m.CFO working capital]
+		lineageTag: c6eda272-dd71-436a-8e43-1b7b1e20b15c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.CFI' = ```
+			-1 * ([m.Stalna imovina dt] + [m.Troskovi amortizacije i rezervisanja dt]) 
+			```
+		lineageTag: f0c63e43-5edc-4534-b552-8235d3c2db98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.CFF' = [m.Banke dugorocni dt] + [m.Banke kratkorocni dt]
+		lineageTag: 8dd39f74-8316-4c4e-a424-f4b9a087d455
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'm.Cash Flow SP' = [m.CFO] + [m.CFI] + [m.CFF]
+		lineageTag: 82f99fe1-7847-47c5-abc6-0273d5a94bf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CF_line
+		dataType: string
+		lineageTag: 06c6e6dc-96cb-496d-bf36-88ee41d145b4
+		summarizeBy: none
+		sourceColumn: CF_line
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 3297059a-e025-42ec-b3fd-829de3fdab15
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Cash_flow = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VY/LDoJADEV/pZm1CxGfaw2JGzXRlYRFxVEKaMkwwYS/8WP8LzuO+Fie09s2N47VSluGIx/Iqp4K+irpxWpn+HEvuCHACxtLLaaUayAwutWmoRqvOUp84OPzaA2V4dPrROjdHkvKtPDQ84atwZaa9+bI2wUfsClzOS9u7N26tlgiYGElLXrypyusvZ5+f9/YFHQ9Q4oVSUiGs8/wVaqjpaOgo8hRVwHrDKKSb7DdOB3+6JNo51yT5Ak=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [CF_line = _t, Sort = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CF_line", type text}, {"Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

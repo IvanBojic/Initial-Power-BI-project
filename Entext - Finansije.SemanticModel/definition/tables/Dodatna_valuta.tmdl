@@ -1,0 +1,27 @@
+table Dodatna_valuta
+	lineageTag: a1753d78-d86f-42ce-9cc1-a841242590f9
+
+	measure 'Dodatna valuta selected' = SELECTEDVALUE(Dodatna_valuta[Dodatna valuta], "Bez dodatne valute")
+		lineageTag: e1a11fbf-b2ec-434a-9bf2-2e2956671ffa
+
+	column 'Dodatna valuta'
+		dataType: string
+		lineageTag: f1adf1ac-08f7-42f3-a637-05a5ffd1a165
+		summarizeBy: none
+		sourceColumn: Dodatna valuta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dodatna_valuta = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCk5USMlPSSzJy89VKEvMKS3Jz1WK1YlWckqtgkqkQsRTlWJjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Dodatna valuta" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Dodatna valuta", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

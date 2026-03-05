@@ -1,0 +1,24 @@
+table b_Nacin_posmatranja_izveštaja
+	lineageTag: b3c531ae-2a48-4367-9911-8d2403139ead
+
+	column 'Način posmatranja izveštaja'
+		dataType: string
+		lineageTag: 4c4dd003-40c6-4245-ba99-298092880d18
+		summarizeBy: none
+		sourceColumn: Način posmatranja izveštaja
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_Nacin_posmatranja_izveštaja-a064b59c-02b1-4212-a4e2-52391955e38d = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8i7NLc1JLMksU4rViVbyTS1OPdKbl68UGwsA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Način posmatranja izveštaja" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Način posmatranja izveštaja", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "543dbed47b040cc002b5",
+  "position": {
+    "x": 350,
+    "y": 138.88888888888889,
+    "z": 1000,
+    "height": 495.55555555555554,
+    "width": 462.22222222222223
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a_Potrazivanja"
+                    }
+                  },
+                  "Property": "NazPar"
+                }
+              },
+              "queryRef": "a Potrazivanja.NazPar",
+              "nativeQueryRef": "NazPar"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a_Potrazivanja"
+                        }
+                      },
+                      "Property": "Konto"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "CountNonNull(a Potrazivanja.Konto)",
+              "nativeQueryRef": "Count of Konto1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "a_Potrazivanja"
+                      }
+                    },
+                    "Property": "Konto"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,75 @@
+table 'Slice by rows GK'
+	lineageTag: 55acdb13-208b-4c2b-a92f-c18572b0bc25
+
+	column 'Slice by rows GK dt'
+		lineageTag: d7421ee3-ae28-4b67-968d-86d1aa344502
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Slice by rows GK dt Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Slice by rows GK dt Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Slice by rows GK dt Fields'
+		isHidden
+		lineageTag: c1ce268f-a313-4fd1-8cb1-a865e190f1ab
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Slice by rows GK dt Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Slice by rows GK dt Order'
+		isHidden
+		formatString: 0
+		lineageTag: e3f0ab1e-e8b4-4628-be73-7975f5016d40
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		lineageTag: 80a9af31-8378-4ae7-9b5c-73cd5fba83ae
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Slice by rows GK' = calculated
+		mode: import
+		source =
+				{
+				    ("Konto", NAMEOF('a_Glavna_knjiga'[Konto_i_naziv]), 0, "Glavna knjiga"),
+				    ("Klasa konta", NAMEOF('a_Glavna_knjiga'[Klasa_konta]), 1, "Glavna knjiga"),
+				    ("Grupa konta (2)", NAMEOF('a_Glavna_knjiga'[BCE_G2]), 2, "Glavna knjiga"),
+				    ("Grupa konta (3)", NAMEOF('a_Glavna_knjiga'[BCE_G3]), 3, "Glavna knjiga"),
+				    ("Bilansna kategorija", NAMEOF('a_Glavna_knjiga'[BCE_Kategorija]), 1, "Glavna knjiga"),
+				    ("OrgJen", NAMEOF('a_Glavna_knjiga'[SifOJ]), 3, "Glavna knjiga"),
+				    ("Menadžerski bilans", NAMEOF('a_Glavna_knjiga'[BCE_Bilans]), 4, "Glavna knjiga"),
+				    ("Komitent", NAMEOF('a_Glavna_knjiga'[SifPar]), 5, "Glavna knjiga"),
+				    ("Dokument", NAMEOF('a_Glavna_knjiga'[BrDok]), 5, "Glavna knjiga"),
+				    ("Broj naloga", NAMEOF('a_Glavna_knjiga'[BrFinNal]), 5, "Glavna knjiga"),
+				    //("Opis naloga", NAMEOF('a_Glavna_knjiga'[Opis_vrste_naloga]), 5, "Glavna knjiga"),
+				    //("Mesto troska", NAMEOF('a_Glavna_knjiga'[ID_partnera]), 6, "Glavna knjiga"),
+				    //("Mesto troška", NAMEOF('a. Finansijski dt'[NazOjMt]), 6, "Glavna knjiga"),
+				    ("Godina", NAMEOF('b_Calendar'[Year]), 10, "Kalendar"),
+				    ("Pola godine", NAMEOF('b_Calendar'[HalfYear]), 11, "Kalendar"),
+				    ("Kvartal", NAMEOF('b_Calendar'[Quarter]), 12, "Kalendar"),
+				    ("Mesec", NAMEOF('b_Calendar'[MonthNo]), 13, "Kalendar"),
+				    ("Mesec naziv", NAMEOF('b_Calendar'[Month]), 14, "Kalendar"),
+				    ("Datum", NAMEOF('b_Calendar'[Date]), 15, "Kalendar"),
+				    ("Duguje", NAMEOF([m.IznDug dt]), 20, "Saldo"),
+				    ("Potražuje", NAMEOF([m.IznPot dt]), 21, "Saldo"),
+				    ("Saldo", NAMEOF([m.saldo dugovni dt]), 22, "Saldo")
+				}
+
+	annotation PBI_Id = 6aed7341803a4d99bdb3d8f353f038ed
+

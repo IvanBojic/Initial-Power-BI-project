@@ -1,0 +1,119 @@
+relationship 8f6289d3-e094-431d-b956-823352be6b3b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: b_Last_Refreshed.'Date Last Refreshed'
+	toColumn: LocalDateTable_d0d7ee61-c51e-4812-a40a-46d09b733390.Date
+
+relationship 61442270-5736-428e-81a5-70ce9a494dea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: b_vwPowerBIKurs.datum
+	toColumn: LocalDateTable_8d5150d1-b47a-4c97-95d4-740df1adb72b.Date
+
+relationship 7b17b1e3-1c00-4b9c-bba3-56f046497256
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.'DatumValute novo'
+	toColumn: LocalDateTable_863632e2-ba7f-4cc5-ba9f-be9e3cbf032d.Date
+
+relationship b1c51d55-4367-4f3d-8bda-fc763d6e903c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vwPowerBIKurs.datum
+	toColumn: LocalDateTable_6f3909d7-589d-41cb-8e3c-54f508197e44.Date
+
+relationship 1fad5340-0200-4f7a-b78c-0bef14a02f64
+	joinOnDateBehavior: datePartOnly
+	fromColumn: b_Calendar.Date
+	toColumn: LocalDateTable_9147b3f9-b404-4592-b6d7-fcc03e065efd.Date
+
+relationship 1f25d783-750c-4aa2-b5c4-ee3aff1c1d97
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.'Datum valute dodatno'
+	toColumn: LocalDateTable_94513a6c-1c8b-40ec-8c2f-8958da429c9c.Date
+
+relationship 4a08f2ee-e42c-4c57-a9a2-05a9f61085fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.'Datum valute dodatno'
+	toColumn: LocalDateTable_1feb98e5-66af-420b-b0c7-dad7ccbb81bf.Date
+
+relationship 77ce709b-8b90-4f0e-92b2-3a6330e42989
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Glavna_knjiga.DatDok
+	toColumn: LocalDateTable_a7806067-b533-40fb-8e55-1b2a3619a052.Date
+
+relationship ced3c0f7-a748-4622-8fee-beaf2277e5b4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Glavna_knjiga.DatumDospeca
+	toColumn: LocalDateTable_b4de4501-503c-41a9-8960-92412a4cd5ad.Date
+
+relationship e8fc8558-9b05-4f24-bc4f-80da168abadf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.DatDok
+	toColumn: LocalDateTable_93ea549e-8eec-4686-b026-dfb912e34e42.Date
+
+relationship 861b7ebf-8d4f-4da6-a66e-a6d7067e1c44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.DatumKnjizenjaFN
+	toColumn: LocalDateTable_9fb94319-f7d6-4619-affc-2aceab7d9883.Date
+
+relationship 35fe42b1-1a3d-44a5-9524-4b53b06e0e53
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.DatumDospeca
+	toColumn: LocalDateTable_6c0b45a4-a273-4efa-a553-dbdc24c5938f.Date
+
+relationship 820825b7-8033-404a-ae5a-2fdbfe6d7bce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.DatDok
+	toColumn: LocalDateTable_a152e2f0-b479-4306-855e-009a4cffd22d.Date
+
+relationship a6ef0faf-502d-423a-8261-efe86a2f21bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.DatumKnjizenjaFN
+	toColumn: LocalDateTable_e143da8e-ff66-4086-ac71-6be2a3748079.Date
+
+relationship fd14491c-6c25-49b6-acfa-e2506daced24
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.DatumDospeca
+	toColumn: LocalDateTable_2ec2d9be-8d9b-4c5b-bf14-0cb7f21ab831.Date
+
+relationship 3aaa5762-ecf8-4fbf-bbbf-8d4a040c274f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sifarnik_kupci.customer_created_date
+	toColumn: LocalDateTable_13458f36-cded-40d5-bd21-6e49ac0ab572.Date
+
+relationship bca0c135-0a49-43ea-9501-a19e37cb347a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.'DatumValute novo'
+	toColumn: LocalDateTable_d2284244-3881-40a0-99b0-9878a545f309.Date
+
+relationship 4153ddd9-990f-9520-ea6b-6139570804df
+	fromColumn: a_Glavna_knjiga.DatumKnjizenjaFN
+	toColumn: b_Calendar.Date
+
+relationship e71dce20-1666-484e-bd99-c15a44b64370
+	fromColumn: a_Glavna_knjiga.SifPar
+	toColumn: Sifarnik_kupci.customer_id
+
+relationship 4ac3b39a-5c95-d4d0-a603-1d2fd0397fd2
+	fromColumn: a_Potrazivanja.SifPar
+	toColumn: Sifarnik_kupci.customer_id
+
+relationship 752c769a-e458-423f-b684-571f9ccd501d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Dobavljaci.'Datum valute veznog'
+	toColumn: LocalDateTable_b497cdae-0a44-41c2-9b77-d8584aeb31c7.Date
+
+relationship d2e5db20-915e-4d10-958f-b9aebc9fb678
+	joinOnDateBehavior: datePartOnly
+	fromColumn: a_Potrazivanja.'Datum valute veznog'
+	toColumn: LocalDateTable_a270741f-7c78-420b-a476-0ae021eb9c68.Date
+
+relationship 5c3d2b22-8d69-29c7-084a-b7443cda073a
+	fromColumn: a_Potrazivanja.Grupa
+	toColumn: b_Aged_Debtor_Groups.Groups
+
+relationship b41b5af7-39d9-1afc-31bb-39f61573c5ea
+	fromColumn: a_Dobavljaci.Grupa
+	toColumn: b_Aged_Debtor_Groups.Groups
+
+relationship e2cae5a9-55f0-3394-5bf1-a6dee2f6bb85
+	fromColumn: a_Dobavljaci.SifPar
+	toColumn: Sifarnik_kupci.customer_id
+

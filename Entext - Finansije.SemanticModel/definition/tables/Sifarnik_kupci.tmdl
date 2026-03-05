@@ -1,0 +1,125 @@
+table Sifarnik_kupci
+	lineageTag: 8ca74bd7-253a-4cd2-bb2f-db88ccd55035
+
+	column KomSK
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ec132d-24fc-4c5c-97e7-66a5407c2026
+		summarizeBy: sum
+		sourceColumn: KomSK
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b4c19554-8969-4e25-b74d-8932c9efb712
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: c2ded0bb-bc64-48a9-b082-471649bcec42
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column acBuyer
+		dataType: string
+		lineageTag: 65c9f82a-d16f-4769-b601-cfc25a6727a8
+		summarizeBy: none
+		sourceColumn: acBuyer
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e500eb8-b34d-407a-a6c2-f3d83b7a831a
+		summarizeBy: none
+		sourceColumn: customer_created_date
+
+		variation Variation
+			isDefault
+			relationship: 3aaa5762-ecf8-4fbf-bbbf-8d4a040c274f
+			defaultHierarchy: LocalDateTable_13458f36-cded-40d5-bd21-6e49ac0ab572.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_type
+		dataType: string
+		lineageTag: d57e7422-0b7c-4e62-891c-f57cb0f48f4c
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_active_flg
+		dataType: string
+		lineageTag: 8590d727-4177-45a0-b7a7-51b560226a49
+		summarizeBy: none
+		sourceColumn: customer_active_flg
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 129e733b-d962-4b99-ac8f-b97eb3e8a189
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column PIB
+		dataType: string
+		lineageTag: 28ab8d35-6dae-4fb1-813e-070e97d70d38
+		summarizeBy: none
+		sourceColumn: PIB
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 33bb6d4e-3b14-4019-99ab-5502b2a8bb00
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: b1bdefec-a4ec-498e-8704-fffde396d608
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column MB
+		dataType: string
+		lineageTag: a3ee945e-828b-4414-86a6-f7e01397320e
+		summarizeBy: none
+		sourceColumn: MB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sifarnik_kupci = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("109.245.110.133,41433"),
+				    GENESEC = Source{[Name="SF_BI"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(GENESEC, each [Name] = "vaKomitenti"),
+				    dbo_vaKomitenti = #"Filtered Rows"{[Schema="dbo",Item="vaKomitenti"]}[Data],
+				    #"Added Custom1" = Table.AddColumn(dbo_vaKomitenti, "KomSK", each 1),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom1",{{"customer_created_date", type date}, {"KomSK", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

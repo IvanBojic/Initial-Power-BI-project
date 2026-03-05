@@ -1,0 +1,67 @@
+table Slice_by_prohrom_pl
+	lineageTag: f37a92e7-f83d-4c4b-871b-adda44f7844b
+
+	column Slice_by_prohrom_pl
+		lineageTag: 5588759f-9e39-4f66-b058-1cc8a9d0afca
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Slice_by_prohrom_pl Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Slice_by_prohrom_pl Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Slice_by_prohrom_pl Fields'
+		isHidden
+		lineageTag: d2e8a555-0843-4f71-8d2f-3432e2f86ea2
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Slice_by_prohrom_pl Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Slice_by_prohrom_pl Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8a993dda-029e-45d8-abe9-085fd333da7a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Slice_by_prohrom_pl = calculated
+		mode: import
+		source =
+				{
+				    ("Poslovni prihodi", NAMEOF('ppl_line'[dm_ppl.poslovni prihodi total]), 0),
+				    ("Prihodi od prodaje robe", NAMEOF('ppl_line'[dm_ppl.Prihodi od prodaje robe]), 1),
+				    ("Prihodi od usluga i proizvoda", NAMEOF('ppl_line'[dm_ppl.Prihodi od usluga i proizvoda]), 2),
+				    ("Prihodi - Ostali", NAMEOF('ppl_line'[dm_ppl.Prihodi - Ostali]), 3),
+				    ("Poslovni rashodi", NAMEOF('ppl_line'[dm_ppl.Poslovni rashodi total]), 4),
+				    ("NVPR", NAMEOF('ppl_line'[dm_ppl.NVPR]), 5),
+				    ("RUC", NAMEOF('ppl_line'[dm_ppl.RUC]), 6),
+				    ("RUC %", NAMEOF('ppl_line'[ppl.RUC_perc]), 7),
+				    ("Trošak zaposlenih", NAMEOF('ppl_line'[dm_ppl.Trosak zaposlenih]), 8),
+				    ("OPEX", NAMEOF('ppl_line'[dm_ppl.OPEX]), 9),
+				    ("EBITDA", NAMEOF('ppl_line'[dm_ppl.EBITDA]), 10),
+				    ("EBITDA %", NAMEOF('ppl_line'[ppl.EBITDA_perc]), 11),
+				    ("Trošak amortizacije", NAMEOF('ppl_line'[dm_ppl.Trosak amortizacije]), 12),
+				    ("EBIT", NAMEOF('ppl_line'[dm_ppl.EBIT]), 13),
+				    ("EBIT %", NAMEOF('ppl_line'[ppl.EBIT %]), 14),
+				    ("Ostali prihodi", NAMEOF('ppl_line'[dm_ppl.Ostali prihodi]), 15),
+				    ("Ostali rashodi", NAMEOF('ppl_line'[dm_ppl.Ostali rashodi]), 16),
+				    ("Finansijski prihodi", NAMEOF('ppl_line'[dm_ppl.Finansijski prihodi]), 17),
+				    ("Finansijski rashodi", NAMEOF('ppl_line'[dm_ppl.Finansijski rashodi]), 18),
+				    ("EBT", NAMEOF('ppl_line'[dm_ppl.EBT]), 19)
+				
+				}
+
+	annotation PBI_Id = 81915ed39e034e03aebc842752b68043
+

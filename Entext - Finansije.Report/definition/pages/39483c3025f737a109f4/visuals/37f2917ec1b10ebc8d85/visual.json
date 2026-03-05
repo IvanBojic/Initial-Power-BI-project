@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "37f2917ec1b10ebc8d85",
+  "position": {
+    "x": 17.794253938832252,
+    "y": 156.5894346617238,
+    "z": 1000,
+    "height": 368.93419833178865,
+    "width": 298.94346617238182,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "b_Cash_flow"
+                    }
+                  },
+                  "Property": "CF_line"
+                }
+              },
+              "queryRef": "Cash_flow.CF_line",
+              "nativeQueryRef": "CF_line"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "b_Cash_flow"
+                    }
+                  },
+                  "Property": "Value CF"
+                }
+              },
+              "queryRef": "Cash_flow.Value CF",
+              "nativeQueryRef": "Value CF"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

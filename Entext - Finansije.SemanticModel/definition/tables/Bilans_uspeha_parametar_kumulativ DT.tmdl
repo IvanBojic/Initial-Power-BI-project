@@ -1,0 +1,68 @@
+table 'Bilans_uspeha_parametar_kumulativ DT'
+	lineageTag: 08bc6c46-ca77-4716-96de-d445a1f28d0f
+
+	column 'Bilans_uspeha_parametar_kumulativ DT'
+		lineageTag: 958a3ce3-7997-4cc3-949d-57906db41a27
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 6b043d9b-0fca-4a24-ac6d-ee470e57aa39
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: fa380140-dcbb-49c3-a161-96a1a956ef6a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bilans_uspeha_parametar_kumulativ DT' = calculated
+		mode: import
+		source =
+				{
+				    ("Prihodi od prodaje robe", NAMEOF([DM Prihodi od prodaje robe dt]), 0),
+				    ("Prihodi od prodaje proizvoda i usluga", NAMEOF([DM Prihodi od prodaje proizvoda i usluga dt]), 1),
+				    ("Prihodi od aktiviranja učinaka i robe", NAMEOF([DM Prihodi od aktiviranja i učinaka dt]), 2),
+				    ("Promena vrednosti zaliha učinaka", NAMEOF([DM Promena vrednosti zaliha učinaka dt]), 3),
+				    ("Prihodi od premija, subvencija, dotacija, donacija i sl.", NAMEOF([DM Prihodi od premija, subvencija, dotacija, donacija i sl. dt]), 4),
+				    ("Drugi poslovni prihodi", NAMEOF([DM Drugi poslovni prihodi dt]), 5),
+				    ("Poslovni prihodi", NAMEOF([DM Poslovni prihodi total dt]), 6),
+				    ("Nabavna vrednost prodate robe", NAMEOF([DM Nabavna vrednost prodate robe dt]), 7),
+				    ("Troskovi materijala i energije", NAMEOF([DM Troskovi materijala i energije dt]), 8),
+				    ("Bruto dobit", NAMEOF([DM Bruto dobit dt]), 9),
+				    ("Troskovi zaposlenih", NAMEOF([DM Troskovi zaposlenih dt]), 10),
+				    ("Troskovi proizvodnih usluga", NAMEOF([DM Troskovi proizvodnih usluga dt]), 11),
+				    ("Troškovi amortizacije i rezervisanja", NAMEOF([DM Troskovi amortizacije i rezervisanja dt]), 12),
+				    ("Nematerijalni troškovi", NAMEOF([DM Nematerijalni troskovi dt]), 13),
+				    ("Poslovni rashodi", NAMEOF([DM Poslovni rashodi total dt]), 14),
+				    ("EBITDA", NAMEOF([DM EBITDA dt]), 15),
+				    ("EBIT", NAMEOF([DM EBIT dt]), 16),
+				    ("Finansijski prihodi", NAMEOF([DM Finansijski prihodi dt]), 17),
+				    ("Finansijski rashodi", NAMEOF([DM Finansijski rashodi dt]), 18),
+				    ("Ostali prihodi", NAMEOF([DM Ostali prihodi dt]), 19),
+				    ("Ostali rashodi", NAMEOF([DM Ostali rashodi dt]), 20),
+				    ("EBT", NAMEOF([DM EBT dt]), 21),
+				    ("Neto dobit", NAMEOF([DM Neto dobit dt]), 22)}
+
+	annotation PBI_Id = 78a1c7556a384034a8d2bcdb55a91c53
+

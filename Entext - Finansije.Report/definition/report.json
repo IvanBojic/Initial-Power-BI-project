@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU11",
+      "reportVersionAtImport": {
+        "visual": "1.8.77",
+        "report": "2.0.77",
+        "page": "1.3.77"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "account1222998704641125.png",
+          "path": "account1222998704641125.png",
+          "type": "Image"
+        },
+        {
+          "name": "asset-management4505598626835752.png",
+          "path": "asset-management4505598626835752.png",
+          "type": "Image"
+        },
+        {
+          "name": "budget3669128015229868.png",
+          "path": "budget3669128015229868.png",
+          "type": "Image"
+        },
+        {
+          "name": "capex8946839624212009.png",
+          "path": "capex8946839624212009.png",
+          "type": "Image"
+        },
+        {
+          "name": "delta23648742249707722.png",
+          "path": "delta23648742249707722.png",
+          "type": "Image"
+        },
+        {
+          "name": "discount009252274244085479.png",
+          "path": "discount009252274244085479.png",
+          "type": "Image"
+        },
+        {
+          "name": "ekoluka-logo9725396860226482.png",
+          "path": "ekoluka-logo9725396860226482.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter_(1)9038055632716835.png",
+          "path": "filter_(1)9038055632716835.png",
+          "type": "Image"
+        },
+        {
+          "name": "finance7548374847502202.png",
+          "path": "finance7548374847502202.png",
+          "type": "Image"
+        },
+        {
+          "name": "financial-statement3672872659348212.png",
+          "path": "financial-statement3672872659348212.png",
+          "type": "Image"
+        },
+        {
+          "name": "Header-2-145702883305266684.jpg",
+          "path": "Header-2-145702883305266684.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "home-icon-silhouette17164529186242605.png",
+          "path": "home-icon-silhouette17164529186242605.png",
+          "type": "Image"
+        },
+        {
+          "name": "liability48751319274676064.png",
+          "path": "liability48751319274676064.png",
+          "type": "Image"
+        },
+        {
+          "name": "liquidity5572848721146249.png",
+          "path": "liquidity5572848721146249.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_svetlo_na_tamnom_page-0007686407316097513.png",
+          "path": "logo_svetlo_na_tamnom_page-0007686407316097513.png",
+          "type": "Image"
+        },
+        {
+          "name": "MSmobile-by-bce31116351060847514.png",
+          "path": "MSmobile-by-bce31116351060847514.png",
+          "type": "Image"
+        },
+        {
+          "name": "profits9648762978130034.png",
+          "path": "profits9648762978130034.png",
+          "type": "Image"
+        },
+        {
+          "name": "select_food09235639090622094.png",
+          "path": "select_food09235639090622094.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo-white47702704265433493.png",
+          "path": "logo-white47702704265433493.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo-white6499293359044925.png",
+          "path": "logo-white6499293359044925.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU11",
+          "path": "BaseThemes/CY22SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "useCrossReportDrillthrough": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "queryLimitOption": "Shared",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

@@ -1,0 +1,101 @@
+table b_DU_PONT
+	lineageTag: 8dd3cd9a-01a1-4fd6-b5e3-73915f28c637
+
+	measure 'Value DP' = ```
+			SWITCH(
+			        SELECTEDVALUE('b_DU_PONT'[DU PONT lines]),
+			        "ROE", [r. ROE],
+			        "Net dobit / prihod", [dp. neto dobit / prihod],
+			        "Prihod / EQ", [dp. prihod / EQ],
+			        "Total 1", [dp. Total 1],
+			        "Net profit margin", [dp. neto dobit / prihod],
+			        "Assets turnover", [dp. asset turnover], 
+			        "Equity multiplier", [dp. equity multiplier],
+			        "Total 2", [dp. Total 2])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d23c5b76-e4b9-4cf4-8e2a-44afb99c8231
+
+	measure 'dp. neto dobit / prihod' = [m.Neto dobit dt]/[m.Poslovni prihodi total dt]
+		lineageTag: 7b4f48a1-047e-46e8-bfa0-5a36caa0f366
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dp. prihod / EQ' = [m.Poslovni prihodi total dt]/[m.Kapital Ratio dt]
+		lineageTag: 3ec02e8d-8599-4c16-b93f-774c1706a750
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dp. Total 1' = [dp. neto dobit / prihod]* [dp. prihod / EQ]
+		lineageTag: f9bf3ad8-3cb4-460d-b1d3-564fc8558866
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dp. asset turnover' = [m.Poslovni prihodi total dt]/[m.Total aktiva dt]
+		lineageTag: effd26a6-e3f5-4bed-aa6d-086cb276e8c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dp. equity multiplier' = [m.Total aktiva dt]/[m.Kapital Ratio dt]
+		lineageTag: 7c763799-7896-4485-9a09-3f1483bd1c4c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'dp. Total 2' = [dp. neto dobit / prihod]*[dp. asset turnover]*[dp. equity multiplier]
+		lineageTag: d8685e55-3b17-4e0f-beab-cc6114529444
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Value DP LY' = CALCULATE([Value DP], DATEADD('b_Calendar'[Date],-1,YEAR))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cc598aeb-df32-47ff-9054-d05571101231
+
+	measure 'Value DP -2Y' = CALCULATE([Value DP], DATEADD('b_Calendar'[Date],-2,YEAR))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e45a2903-bdce-4d04-9f4b-3fecdc65e537
+
+	measure 'Value DP -3Y' = CALCULATE([Value DP], DATEADD('b_Calendar'[Date],-3,YEAR))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d7a7d56-6dcd-4d47-9f92-0c16f08ac55b
+
+	measure 'Delta DU PONT' = ```
+			[Value DP]  -  [Value DP LY] 
+			```
+		lineageTag: 4a5cc0bf-cfdc-4530-93f8-b768d225177d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DU PONT Indikator' = IF ([Delta DU PONT] > 0, UNICHAR(129001), UNICHAR(128997))
+		lineageTag: 011a057d-2e3a-427b-bad9-ac749ab56fbf
+
+	column 'DU PONT lines'
+		dataType: string
+		lineageTag: f29d2b4a-3435-4c3a-8aef-29a478ec8e23
+		summarizeBy: none
+		sourceColumn: DU PONT lines
+		sortByColumn: Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 24b2ff10-8f2b-45c4-b729-2d1af5ab48ba
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition b_DU_PONT = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TYy7DsIwDEV/xfJcCbU8V4asQCu2KENRA1hKm5A4SPw9lgfEeM7RvdbicDbYYIuusXjyDFO8EcMKUqZnnCR1mi6K4k0vbq3uGnkM0ApvfvOU413285gftEjZajmW4rkA17zEt8/id+rNqxJ/YK6BKQXSsv/77oQP6NwX", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"DU PONT lines" = _t, Sort = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"DU PONT lines", type text}, {"Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
